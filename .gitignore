@@ -1,0 +1,33 @@
+# Rahasia: token bot TIDAK BOLEH masuk repo
+.env
+.env.*
+!.env.example
+
+# Data pengguna (database lokal, cadangan)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+backup/
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Log
+logs/
+*.log
+
+# Editor dan sistem
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
