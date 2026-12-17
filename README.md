@@ -6,7 +6,7 @@ Terinspirasi proyek [Monthly Budgeting](https://withsaida.github.io/monthly-budg
 
 ## Status
 
-Tahap perencanaan (Iterasi 0). Dokumen sudah disusun, kode belum dimulai. Lihat `00_Admin/ROADMAP.md` untuk progres.
+Iterasi 0 (persiapan). Kerangka proyek sudah ada dan bot dev membalas `/start`; fitur anggaran dimulai di Iterasi 1. Lihat `00_Admin/ROADMAP.md` untuk progres.
 
 ## Rencana fitur
 
@@ -24,9 +24,31 @@ Tahap perencanaan (Iterasi 0). Dokumen sudah disusun, kode belum dimulai. Lihat 
 | Folder | Isi |
 | ------ | --- |
 | `00_Admin` | PRD, roadmap, catatan keputusan, bank ide |
-| `01_Kode` | Kode bot (belum dimulai) |
+| `01_Kode` | Kode bot di `bot/` (halaman struk di `web/` menyusul) |
 | `02_Desain` | Spesifikasi struk dan gambar acuan |
 | `99_Arsip` | Berkas yang sudah tidak dipakai |
+
+## Menjalankan di komputer sendiri
+
+Butuh Node.js 22 atau lebih baru dan bot dev dari BotFather.
+
+```
+cd 01_Kode/bot
+npm install
+Copy-Item .env.example .env    # PowerShell (Mac/Linux: cp .env.example .env)
+```
+
+Buka `.env` dengan editor teks, lalu isi `BOT_TOKEN=` dengan token bot dev (jangan dibagikan). Setelah itu:
+
+| Perintah | Fungsi |
+| -------- | ------ |
+| `npm run dev` | Jalankan bot (long polling), mulai ulang otomatis saat kode berubah |
+| `npm run lint` | Periksa gaya kode |
+| `npm run typecheck` | Periksa tipe TypeScript |
+| `npm test` | Jalankan tes |
+| `npm run build` lalu `npm start` | Bangun dan jalankan versi produksi |
+
+Kirim `/start` ke bot dev di Telegram; bot membalas dengan teks pengembangan.
 
 ## Keamanan
 
