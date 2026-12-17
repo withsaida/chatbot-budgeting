@@ -30,7 +30,7 @@ Claude Code tidak boleh membuat akun, token, atau mengubah pengaturan repo untuk
 2. `/newbot` → nama bot dev (misalnya "Chatbot Budgeting Dev") dan username yang berakhiran `bot`. Catat tokennya **hanya di tempat aman milikmu**.
 3. Ulangi untuk bot produksi (boleh ditunda sampai Iterasi 7).
 4. **Jangan** menempelkan token di chat Claude, di GitHub, atau di berkas yang di-commit. Token hanya masuk ke berkas `.env` di komputermu (langkah F).
-5. Nama dan username bot menjawab B3; kabari Claude supaya dicatat.
+5. Bot produksi sudah ada (Mas Arta, `@Artakasbot`, K40). Bot dev dibuat terpisah supaya token produksi tidak dipakai saat mengembangkan.
 
 ## E. Jalankan prompt Iterasi 0
 

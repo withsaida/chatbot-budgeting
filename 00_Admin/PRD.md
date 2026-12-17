@@ -17,7 +17,7 @@ Tujuan:
 
 Bukan tujuan: produk komersial, aplikasi besar, atau menyimpan data keuangan orang dalam jangka panjang.
 
-- **Nama kerja:** Chatbot Budgeting (nama bot di Telegram diputuskan di Iterasi 0, lihat catatan keputusan B3).
+- **Nama kerja:** Chatbot Budgeting (bot produksi di Telegram bernama Mas Arta, `@Artakasbot`, lihat K40).
 - **Pengguna:** pemilik proyek dan siapa pun yang menemukan bot (multi-user, K15).
 - **Hasil akhir:** bot yang berjalan 24 jam, repo GitHub yang rapi, dan README yang layak untuk portofolio.
 
@@ -373,5 +373,5 @@ Keputusan sementara: kode dibuat portabel (Docker, `.env`, SQLite di satu berkas
 
 ## Hal yang masih terbuka
 
-Dicatat di `catatan_keputusan.md` bagian B (B1 dan B3). Keduanya punya bawaan dan tidak menghalangi Iterasi 0; B1 diputuskan di I7-01 dan B3 saat membuat bot di BotFather.
+Dicatat di `catatan_keputusan.md` bagian B (B1). B1 punya bawaan dan tidak menghalangi Iterasi 0; B1 diputuskan di I7-01.
 

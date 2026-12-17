@@ -30,11 +30,11 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] Folder proyek dan dokumen awal dibuat (PRD, roadmap, catatan keputusan, bank ide, README, `.gitignore`)
 - [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K18)
 - [x] PRD disetujui pemilik (v0.3, 17 Des 2026)
-- [x] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab atau dijadwalkan (sisa B1 dan B3 punya jadwal)
+- [x] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab atau dijadwalkan (sisa B1 punya jadwal, I7-01)
 - [ ] I0-01 Repo GitHub dibuat (private) dan terhubung dengan folder lokal
 - [ ] I0-02 Bot dibuat lewat BotFather; token di `.env`, tidak masuk repo
 - [ ] I0-03 Proyek Node.js + TypeScript dengan grammY dan Vitest berjalan lokal dan membalas `/start`
-- [ ] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
+- [x] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
 - [x] I0-05 `CLAUDE.md`, template prompt iterasi, dan prompt Iterasi 0 dan 1
 - [ ] I0-06 CI GitHub Actions (lint, tipe, tes) dan perlindungan `main`
 - [x] I0-07 Diagram Mermaid awal (use case, empat proses, state, ER, sequence)
