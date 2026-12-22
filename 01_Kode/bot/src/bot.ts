@@ -3,6 +3,7 @@ import type { Db } from './db/database.js';
 import { registerAddPos, addFromLine } from './handlers/addPos.js';
 import { createSession } from './handlers/context.js';
 import { answerEdit, registerEditPos } from './handlers/editPos.js';
+import { registerLock } from './handlers/lock.js';
 import { showPlan } from './handlers/views.js';
 import { parseAmount } from './lib/amount.js';
 import { activeDays } from './lib/plan.js';
@@ -84,6 +85,7 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
 
   registerAddPos(privateOnly, session);
   registerEditPos(privateOnly, session);
+  registerLock(privateOnly, session);
 
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;

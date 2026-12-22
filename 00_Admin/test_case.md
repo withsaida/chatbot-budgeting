@@ -29,12 +29,12 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-017 | Hitung | Total pos tiap hari | Makan 20.000, mulai tgl 1 dan tgl 17 | 620.000 dan 300.000 | 3 | I1-06 | Unit | ✅ |
 | TC-018 | Hitung | Total pos per kali | Gym 50.000 x 4 | 200.000 | 3 | I1-06 | Unit | ✅ |
 | TC-019 | Hitung | Persentase sisa terbesar | [1.550.000, 510.000, 500.000] | 61%, 20%, 19% (jumlah 100) | 16 | I1-06 | Unit | ✅ |
-| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | 🟨 |
-| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | 🟨 |
+| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | ✅ |
+| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | ✅ |
 | TC-022 | Validasi | Alokasi pas | Saldo sama dengan alokasi | Tidak ada pop-up; boleh kunci | 6 | I1-08 | Unit | ✅ |
-| TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ⬜ |
-| TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ⬜ |
-| TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ⬜ |
+| TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ✅ |
+| TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ✅ |
+| TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ✅ |
 | TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ⬜ |
 | TC-027 | Catat | Total hari terhadap batas | `makan 10000` lalu `makan 15000` | Total 25.000 dari batas 20.000; LEWAT 5.000 | 10 | I2-01 | Skenario | ⬜ |
 | TC-028 | Catat | Tepat di batas | Makan total 20.000 sehari | Aman (lewat hanya bila lebih dari nominal) | 10 | I2-01 | Unit | ⬜ |

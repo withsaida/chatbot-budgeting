@@ -83,6 +83,20 @@ function planSummary(plan: Plan, list: readonly StoredPos[]): string {
 
 export const texts = {
   planSummary,
+  rupiah: formatRupiah,
+  overBudget: (shortfall: number, lines: readonly string[]) =>
+    [
+      `Belum bisa dikunci, kurang ${formatRupiah(shortfall)}.`,
+      'Pilih pos yang mau kamu kurangi:',
+      ...lines,
+    ].join('\n'),
+  unallocated: (rest: number) =>
+    `Dana sebesar ${formatRupiah(rest)} belum dialokasikan.\nKalau pilih "Biarkan", rencana langsung dikunci dengan dana itu tetap belum dialokasikan, dan saldo awal tidak bisa diubah lagi.`,
+  chooseToAdd: 'Pilih pos yang mau kamu tambah, lalu ubah nominal atau jumlah kalinya.',
+  locked: 'Rencana terkunci.',
+  setAsideSavings: (amount: number) =>
+    `Sekarang silakan langsung sisihkan ${formatRupiah(amount)} ke celengan/rekening tabungan kamu.`,
+  savingsDone: 'Sip, tabungan kamu sudah dipisahkan.',
   posLine,
   posAdded: (name: string) => `Pos ${name} tersimpan.`,
   posUpdated: 'Pos diperbarui.',

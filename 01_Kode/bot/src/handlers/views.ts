@@ -15,6 +15,7 @@ export async function showPlan(
   const keyboard = new InlineKeyboard();
   if (plan.status === 'draf') {
     for (const pos of list) keyboard.text(`Ubah ${pos.name}`, `pos:${pos.id}`).row();
+    keyboard.text('Kunci rencana', 'lock:check').row();
   }
   await ctx.reply(heading ? `${heading}\n\n${summary}` : summary, { reply_markup: keyboard });
 }
