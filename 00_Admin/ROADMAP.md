@@ -11,7 +11,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkap dan bukti selesa
 | Iterasi | Isi singkat                                         | Status               |
 | ------- | --------------------------------------------------- | -------------------- |
 | 0       | Dokumen, repo, bot hidup di komputer sendiri        | ✅ Selesai           |
-| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | 🟨 Sedang dikerjakan |
+| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | ✅ Selesai           |
 | 2       | Mencatat pengeluaran lewat chat                     | ⬜ Belum             |
 | 3       | Struk PNG (rencana, harian, mingguan, bulanan)      | ⬜ Belum             |
 | 4       | Rekap otomatis, peringatan, hemat mingguan, Buffer  | ⬜ Belum             |
