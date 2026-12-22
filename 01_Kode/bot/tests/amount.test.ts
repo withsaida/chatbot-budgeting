@@ -16,6 +16,13 @@ describe('parseAmount', () => {
     ['I1-03', '2.500.000', 2_500_000],
     ['huruf besar', '25RB', 25_000],
     ['12 digit', '999999999999', 999_999_999_999],
+    ['K42', '2.5jt', 2_500_000],
+    ['K42', '1.25jt', 1_250_000],
+    ['K42', '25 rb', 25_000],
+    ['K42', '2,5 jt', 2_500_000],
+    ['K42', 'Rp 25000', 25_000],
+    ['K42', 'rp25.000', 25_000],
+    ['K42', 'Rp. 25 rb', 25_000],
   ])('%s: %s', (_id, input, expected) => {
     expect(parseAmount(input)).toEqual(ok(expected));
   });
@@ -29,7 +36,9 @@ describe('parseAmount', () => {
     ['', 'format'],
     ['abc', 'format'],
     ['25.00', 'format'],
-    ['2.5jt', 'format'],
+    ['2.500jt', 'format'],
+    ['Rp', 'format'],
+    ['Rp -5000', 'negatif'],
     ['2,5', 'format'],
     ['1,2345rb', 'format'],
   ])('menolak "%s" (%s)', (input, reason) => {
@@ -42,6 +51,10 @@ describe('parseEntry', () => {
     const expected = { ok: true, name: 'makan', amount: 25_000 };
     expect(parseEntry('makan 25000')).toEqual(expected);
     expect(parseEntry('25.000 makan')).toEqual(expected);
+  });
+
+  it.each(['makan 25 rb', 'makan Rp 25000', 'Rp25.000 makan'])('K42: membaca "%s"', (input) => {
+    expect(parseEntry(input)).toEqual({ ok: true, name: 'makan', amount: 25_000 });
   });
 
   it('menerima nama lebih dari satu kata', () => {
