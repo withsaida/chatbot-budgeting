@@ -11,7 +11,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkap dan bukti selesa
 | Iterasi | Isi singkat                                         | Status               |
 | ------- | --------------------------------------------------- | -------------------- |
 | 0       | Dokumen, repo, bot hidup di komputer sendiri        | ✅ Selesai           |
-| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | ⬜ Belum             |
+| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | 🟨 Sedang dikerjakan |
 | 2       | Mencatat pengeluaran lewat chat                     | ⬜ Belum             |
 | 3       | Struk PNG (rencana, harian, mingguan, bulanan)      | ⬜ Belum             |
 | 4       | Rekap otomatis, peringatan, hemat mingguan, Buffer  | ⬜ Belum             |
@@ -46,7 +46,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 ## Iterasi 1 — Menyusun rencana bulan
 
-- [ ] I1-01 Pengguna baru dibuat otomatis; data terikat ke chat pengguna; grup diabaikan
+- [x] I1-01 Pengguna baru dibuat otomatis; data terikat ke chat pengguna; grup diabaikan
 - [ ] I1-02 Zona waktu (default WIB; WITA, WIT lewat `/zona`)
 - [ ] I1-03 `/setup`: saldo awal dan tanggal mulai; jumlah hari aktif tampil
 - [ ] I1-04 Tambah pos lewat tombol dan teks satu baris (nama, kategori, nominal, satuan, jumlah kali)

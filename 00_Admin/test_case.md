@@ -83,8 +83,8 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-071 | Jadwal | Bot mati lalu hidup | Mati 22.50, hidup 23.20 hari yang sama | Rekap terkirim satu kali | - | I4-01 | Skenario | ⬜ |
 | TC-072 | Jadwal | Tiga akun dua zona | 3 akun, WIB dan WITA | Masing-masing tiba pukul 23.00 lokalnya | - | I6-05 | Skenario | ⬜ |
 | TC-073 | Jadwal | Pergantian bulan | 31 Des 23.00 | Struk bulanan terkirim bersama rekap harian | - | I4-06 | Skenario | ⬜ |
-| TC-074 | Multi-user | Data terpisah | Dua akun berbeda | Tidak saling melihat data | - | I1-01 | Skenario | ⬜ |
-| TC-075 | Multi-user | Grup diabaikan | Kirim pesan di grup | Tidak ada respons | - | I6-04 | Skenario | ⬜ |
+| TC-074 | Multi-user | Data terpisah | Dua akun berbeda | Tidak saling melihat data | - | I1-01 | Skenario | ✅ |
+| TC-075 | Multi-user | Grup diabaikan | Kirim pesan di grup | Tidak ada respons | - | I6-04 | Skenario | ✅ |
 | TC-076 | Multi-user | Batas laju | Pesan beruntun berlebihan | Ditolak sementara | - | I6-04 | Skenario | ⬜ |
 | TC-077 | Retensi | Jendela 3 bulan | Data Jan sampai Mar, tanggal 1 April | Jan terhapus, Feb sampai Apr tetap | K15 | I6-02 | Unit | ⬜ |
 | TC-078 | Retensi | Hapus data dua langkah | `/hapus_data` lalu konfirmasi | Semua data hilang; `/pos` kosong | K15 | I6-03 | Skenario | ⬜ |
