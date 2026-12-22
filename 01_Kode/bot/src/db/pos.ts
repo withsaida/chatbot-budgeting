@@ -84,11 +84,9 @@ export function createPosStore(db: Db) {
       return list(planId).find((pos) => pos.id === id);
     },
     /** Nama dianggap sama tanpa peduli huruf besar atau kecil. */
-    nameTaken(planId: number, name: string, exceptId?: number): boolean {
+    nameTaken(planId: number, name: string): boolean {
       const wanted = name.toLocaleLowerCase('id');
-      return list(planId).some(
-        (pos) => pos.id !== exceptId && pos.name.toLocaleLowerCase('id') === wanted,
-      );
+      return list(planId).some((pos) => pos.name.toLocaleLowerCase('id') === wanted);
     },
     ensureBuffer(planId: number): void {
       if (list(planId).some((pos) => pos.system)) return;

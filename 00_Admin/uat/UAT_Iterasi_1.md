@@ -42,8 +42,10 @@ Dijalankan oleh Saida di Telegram sungguhan, dengan bot **dev** (bukan bot produ
 ## U1-05 Nama kembar dan Buffer
 - **When** kamu menambah `makan 10rb/hari pokok` setelah Makan ada.
 - **Then** ditolak dengan "Nama pos sudah ada".
-- **When** kamu membuka pos Buffer di Sekunder.
-- **Then** tidak ada tombol hapus atau ganti nama.
+- **When** kamu mengirim `/pos`, menekan **Ubah pos**, lalu memilih **Buffer**.
+- **Then** hanya ada **Ubah nominal / jumlah** dan **Kembali**; tidak ada tombol hapus atau ganti nama. **Kembali** membawa ke daftar pos di pesan yang sama.
+- **When** kamu memilih pos lain, menekan **Hapus**, lalu **Batal**, kemudian **Hapus** lagi dan **Ya, hapus**.
+- **Then** **Batal** tidak menghapus apa pun; **Ya, hapus** menghapus pos itu dan pesan kembali ke layar utama.
 
 ## U1-06 Total dan persentase
 - **Given** Makan 20.000 tiap hari (mulai tgl 17), Gym 4 x 50.000, Kos 900.000.

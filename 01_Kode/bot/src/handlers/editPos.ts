@@ -2,38 +2,26 @@ import { InlineKeyboard } from 'grammy';
 import type { Plan } from '../db/plans.js';
 import type { StoredPos } from '../db/pos.js';
 import { parseAmount } from '../lib/amount.js';
-import { activeDays, type Category } from '../lib/plan.js';
-import { MAX_NAME_LENGTH, MAX_TIMES, type Unit } from '../lib/posInput.js';
+import { activeDays } from '../lib/plan.js';
+import { MAX_TIMES } from '../lib/posInput.js';
 import { texts } from '../texts.js';
 import type { PrivateComposer, PrivateContext, Question, Session } from './context.js';
-import { showPlan } from './views.js';
+import { editScreen, editToPlan, showPlan } from './views.js';
 
-const CATEGORY_LABELS: Record<Category, string> = {
-  pokok: 'Pokok',
-  sekunder: 'Sekunder',
-  tabungan: 'Tabungan',
-};
-
-async function showPos(ctx: PrivateContext, plan: Plan, pos: StoredPos): Promise<void> {
-  const keyboard = new InlineKeyboard().text('Nominal', `edit:nominal:${pos.id}`);
-  if (!pos.system) {
-    keyboard.text('Nama', `edit:nama:${pos.id}`);
-    if (pos.unit === 'per_kali') keyboard.text('Jumlah kali', `edit:kali:${pos.id}`);
-    keyboard.row();
-    for (const category of Object.keys(CATEGORY_LABELS) as Category[]) {
-      if (category === pos.category) continue;
-      keyboard.text(`Jadikan ${CATEGORY_LABELS[category]}`, `setcat:${pos.id}:${category}`);
-    }
-    keyboard.row();
-    if (pos.unit === 'harian') keyboard.text('Jadikan per kali', `setunit:${pos.id}:per_kali`);
-    else keyboard.text('Jadikan tiap hari', `setunit:${pos.id}:harian`);
-    keyboard.text('Hapus', `del:${pos.id}`).row();
-  }
-  keyboard.text('Kembali', 'view:list');
-  await ctx.reply(texts.posLine(pos, activeDays(plan.startDate)), { reply_markup: keyboard });
+/** Daftar pos: satu tombol per pos. */
+function listKeyboard(session: Session, plan: Plan): InlineKeyboard {
+  const keyboard = new InlineKeyboard();
+  for (const pos of session.posStore.list(plan.id)) keyboard.text(pos.name, `pos:${pos.id}`).row();
+  return keyboard.text('Kembali', 'view:main');
 }
 
-/** Jawaban ketikan untuk nominal, nama, atau jumlah kali. */
+function posKeyboard(pos: StoredPos): InlineKeyboard {
+  const keyboard = new InlineKeyboard().text('Ubah nominal / jumlah', `change:${pos.id}`).row();
+  if (!pos.system) keyboard.text('Hapus', `del:${pos.id}`).row();
+  return keyboard.text('Kembali', 'view:pos');
+}
+
+/** Jawaban ketikan untuk nominal atau jumlah kali. */
 export async function answerEdit(
   ctx: PrivateContext,
   session: Session,
@@ -57,24 +45,13 @@ export async function answerEdit(
       return;
     }
     session.posStore.update(plan.id, pos.id, { amount: amount.ok ? amount.value : 0 });
-  } else if (question.kind === 'kali') {
+  } else {
     const times = /^\d+$/.test(text.trim()) ? Number(text.trim()) : 0;
     if (times < 1 || times > MAX_TIMES) {
       await ctx.reply(texts.timesError);
       return;
     }
     session.posStore.update(plan.id, pos.id, { times });
-  } else {
-    const name = text.trim().replace(/\s+/g, ' ');
-    if (!name || name.length > MAX_NAME_LENGTH) {
-      await ctx.reply(texts.posLineError(name ? 'nama_panjang' : 'tanpa_nama'));
-      return;
-    }
-    if (session.posStore.nameTaken(plan.id, name, pos.id) || name.toLowerCase() === 'lainnya') {
-      await ctx.reply(texts.nameTaken);
-      return;
-    }
-    session.posStore.update(plan.id, pos.id, { name });
   }
 
   session.questions.delete(chatId);
@@ -82,63 +59,82 @@ export async function answerEdit(
 }
 
 export function registerEditPos(chat: PrivateComposer, session: Session): void {
-  /** Pos hanya dicari di rencana draf milik chat yang menekan tombol. */
-  async function target(ctx: PrivateContext, id: string) {
+  /** Rencana draf milik chat yang menekan tombol. */
+  async function draftPlan(ctx: PrivateContext): Promise<Plan | undefined> {
     await ctx.answerCallbackQuery();
     session.questions.delete(ctx.chat.id);
     const plan = session.currentPlan(ctx.chat.id);
-    const pos = plan?.status === 'draf' ? session.posStore.find(plan.id, Number(id)) : undefined;
-    if (!plan || !pos) {
-      await ctx.reply(texts.buttonExpired);
-      return undefined;
-    }
-    return { plan, pos };
+    if (plan?.status === 'draf') return plan;
+    await ctx.reply(texts.buttonExpired);
+    return undefined;
   }
 
-  chat.callbackQuery(/^pos:(\d+)$/, async (ctx) => {
-    const found = await target(ctx as unknown as PrivateContext, ctx.match[1]!);
-    if (found) await showPos(ctx as unknown as PrivateContext, found.plan, found.pos);
+  /** Pos hanya dicari di rencana draf itu. */
+  async function target(ctx: PrivateContext, id: string) {
+    const plan = await draftPlan(ctx);
+    if (!plan) return undefined;
+    const pos = session.posStore.find(plan.id, Number(id));
+    if (pos) return { plan, pos };
+    await ctx.reply(texts.buttonExpired);
+    return undefined;
+  }
+
+  chat.callbackQuery('view:pos', async (ctx) => {
+    const context = ctx as unknown as PrivateContext;
+    const plan = await draftPlan(context);
+    if (plan) await editScreen(context, texts.choosePos, listKeyboard(session, plan));
   });
 
-  chat.callbackQuery(/^edit:(nominal|nama|kali):(\d+)$/, async (ctx) => {
-    const found = await target(ctx as unknown as PrivateContext, ctx.match[2]!);
-    if (!found) return;
-    const kind = ctx.match[1] as 'nominal' | 'nama' | 'kali';
-    if (found.pos.system && kind !== 'nominal') return;
-    session.questions.set(ctx.chat!.id, { kind, posId: found.pos.id });
-    await ctx.reply(texts.askEdit[kind](found.pos.name));
-  });
-
-  chat.callbackQuery(
-    /^(?:setcat:(\d+):(pokok|sekunder|tabungan)|setunit:(\d+):(harian|per_kali))$/,
-    async (ctx) => {
-      const [, catId, category, unitId, unit] = ctx.match as RegExpMatchArray;
-      const found = await target(ctx as unknown as PrivateContext, (catId ?? unitId)!);
-      if (!found || found.pos.system) return;
-      session.posStore.update(found.plan.id, found.pos.id, {
-        ...(category && { category: category as Category }),
-        ...(unit && { unit: unit as Unit }),
-      });
-      await showPlan(ctx as unknown as PrivateContext, session, found.plan, texts.posUpdated);
-    },
-  );
-
-  chat.callbackQuery(/^del:(\d+)$/, async (ctx) => {
-    const found = await target(ctx as unknown as PrivateContext, ctx.match[1]!);
-    if (!found || found.pos.system) return;
-    session.posStore.remove(found.plan.id, found.pos.id);
-    await showPlan(
-      ctx as unknown as PrivateContext,
-      session,
-      found.plan,
-      texts.posRemoved(found.pos.name),
-    );
-  });
-
-  chat.callbackQuery('view:list', async (ctx) => {
+  chat.callbackQuery('view:main', async (ctx) => {
     await ctx.answerCallbackQuery();
     session.questions.delete(ctx.chat!.id);
     const plan = session.currentPlan(ctx.chat!.id);
-    if (plan) await showPlan(ctx as unknown as PrivateContext, session, plan);
+    if (plan) await editToPlan(ctx as unknown as PrivateContext, session, plan);
+  });
+
+  chat.callbackQuery(/^(pos|change|del|delyes):(\d+)$/, async (ctx) => {
+    const context = ctx as unknown as PrivateContext;
+    const [, action, id] = ctx.match as RegExpMatchArray;
+    const found = await target(context, id!);
+    if (!found) return;
+    const { plan, pos } = found;
+    const detail = texts.posLine(pos, activeDays(plan.startDate));
+
+    if (action === 'pos') {
+      await editScreen(context, detail, posKeyboard(pos));
+    } else if (action === 'change') {
+      // Pos per kali punya dua angka; selain itu hanya nominal.
+      if (pos.unit === 'per_kali' && !pos.system) {
+        const keyboard = new InlineKeyboard()
+          .text('Nominal', `edit:nominal:${pos.id}`)
+          .text('Jumlah kali', `edit:kali:${pos.id}`)
+          .row()
+          .text('Kembali', `pos:${pos.id}`);
+        await editScreen(context, detail, keyboard);
+      } else {
+        session.questions.set(context.chat.id, { kind: 'nominal', posId: pos.id });
+        await ctx.reply(texts.askEdit.nominal(pos.name));
+      }
+    } else if (pos.system) {
+      // Buffer tidak bisa dihapus, juga lewat tombol lama atau palsu.
+      return;
+    } else if (action === 'del') {
+      const keyboard = new InlineKeyboard()
+        .text('Ya, hapus', `delyes:${pos.id}`)
+        .text('Batal', `pos:${pos.id}`);
+      await editScreen(context, texts.confirmDelete(pos.name), keyboard);
+    } else {
+      session.posStore.remove(plan.id, pos.id);
+      await editToPlan(context, session, plan, texts.posRemoved(pos.name));
+    }
+  });
+
+  chat.callbackQuery(/^edit:(nominal|kali):(\d+)$/, async (ctx) => {
+    const found = await target(ctx as unknown as PrivateContext, ctx.match[2]!);
+    if (!found) return;
+    const kind = ctx.match[1] as 'nominal' | 'kali';
+    if (found.pos.system && kind !== 'nominal') return;
+    session.questions.set(ctx.chat!.id, { kind, posId: found.pos.id });
+    await ctx.reply(texts.askEdit[kind](found.pos.name));
   });
 }

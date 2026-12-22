@@ -8,7 +8,7 @@ async function showOrder(ctx: PrivateContext, session: Session, plan: Plan): Pro
   const victims = session.posStore.victims(plan.id);
   const keyboard = new InlineKeyboard();
   for (const pos of victims.slice(1)) keyboard.text(`⬆ ${pos.name}`, `up:${pos.id}`).row();
-  keyboard.text('Kembali', 'view:list');
+  keyboard.text('Kembali', 'view:main');
   await ctx.reply(texts.victimOrder(victims.map((pos) => pos.name)), { reply_markup: keyboard });
 }
 

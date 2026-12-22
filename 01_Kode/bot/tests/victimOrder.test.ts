@@ -61,6 +61,15 @@ describe('I1-10 urutan korban di bot', () => {
     expect(chat.lastText()).toContain('1. gym\n2. kopi\n3. jajan');
   });
 
+  it('Kembali dari urutan korban ke layar utama', async () => {
+    const chat = await threePos();
+    await chat.press('Urutan korban');
+
+    await chat.press('Kembali');
+
+    expect(chat.lastButtons()).toEqual(['Ubah pos', 'Urutan korban', 'Kunci rencana']);
+  });
+
   it('/ubah masih bisa mengatur urutan setelah rencana dikunci', async () => {
     const chat = await threePos();
     await chat.press('Kunci rencana');

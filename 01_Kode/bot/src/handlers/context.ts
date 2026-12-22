@@ -10,7 +10,7 @@ export type PrivateContext = ChatTypeContext<Context, 'private'>;
 export type PrivateComposer = Composer<PrivateContext>;
 
 /** Pertanyaan yang sedang menunggu jawaban ketikan. */
-export type Question = { kind: 'saldo' } | { kind: 'nominal' | 'nama' | 'kali'; posId: number };
+export type Question = { kind: 'saldo' } | { kind: 'nominal' | 'kali'; posId: number };
 
 export function createSession(db: Db, now: () => Date) {
   const users = createUserStore(db, now);

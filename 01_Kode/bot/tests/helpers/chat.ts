@@ -24,7 +24,9 @@ export function startChat(db: Db, chatId = 111) {
   const plans = createPlanStore(db);
   const posStore = createPosStore(db);
 
-  const messages = () => calls.filter((call) => call.method === 'sendMessage');
+  // Pesan baru maupun pesan lama yang diedit.
+  const messages = () =>
+    calls.filter((call) => ['sendMessage', 'editMessageText'].includes(call.method));
   const buttonsOf = (payload: Record<string, unknown>): Button[] =>
     (
       payload['reply_markup'] as { inline_keyboard: Button[][] } | undefined

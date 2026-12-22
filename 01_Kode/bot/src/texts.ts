@@ -108,11 +108,12 @@ export const texts = {
   posLine,
   posAdded: (name: string) => `Pos ${name} tersimpan.`,
   posUpdated: 'Pos diperbarui.',
+  choosePos: 'Pilih pos yang mau diubah.',
+  confirmDelete: (name: string) => `Hapus pos ${name}?`,
   posRemoved: (name: string) => `Pos ${name} dihapus.`,
   timesError: 'Jumlah kalinya harus angka 1 sampai 999.',
   askEdit: {
     nominal: (name: string) => `Berapa nominal baru untuk ${name}?`,
-    nama: (name: string) => `Apa nama baru untuk ${name}?`,
     kali: (name: string) => `${name} mau berapa kali sebulan? Ketik angkanya.`,
   },
   nameTaken: 'Nama pos sudah ada.',
