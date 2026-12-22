@@ -18,9 +18,9 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | 🟨 |
 | TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | 🟨 |
 | TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | 🟨 |
-| TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ⬜ |
-| TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ⬜ |
-| TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ⬜ |
+| TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ✅ |
+| TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ✅ |
+| TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ✅ |
 | TC-012 | Pos | Nama kembar | Tambah `makan` setelah `Makan` | Ditolak: Nama pos sudah ada | - | I1-05 | Unit | ⬜ |
 | TC-013 | Pos | Buffer tidak bisa dihapus atau diganti nama | Hapus atau ubah nama Buffer | Ditolak; tombol hapus tidak ada | 15 | I1-05 | Skenario | ⬜ |
 | TC-014 | Hitung | Hari aktif mulai tanggal 1 | Mulai 1 Des 2026 | 31 hari | 2 | I1-03 | Unit | ✅ |
