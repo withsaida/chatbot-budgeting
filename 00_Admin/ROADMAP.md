@@ -8,18 +8,18 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkap dan bukti selesa
 
 ## Progress
 
-| Iterasi | Isi singkat                                              | Status        |
-| ------- | -------------------------------------------------------- | ------------- |
-| 0       | Dokumen, repo, bot hidup di komputer sendiri             | 🟨 Sedang dikerjakan |
-| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci      | ⬜ Belum      |
-| 2       | Mencatat pengeluaran lewat chat                          | ⬜ Belum      |
-| 3       | Struk PNG (rencana, harian, mingguan, bulanan)           | ⬜ Belum      |
-| 4       | Rekap otomatis, peringatan, hemat mingguan, Buffer       | ⬜ Belum      |
-| 5       | Pemasukan dan ubah pos setelah dikunci                   | ⬜ Belum      |
-| 6       | Multi-user, retensi 3 bulan, hapus data                  | ⬜ Belum      |
-| 7       | Deploy, bot hidup 24 jam (garis finis)                   | ⬜ Belum      |
-| 8       | Form Mini App (opsional)                                 | ⬜ Belum      |
-| v2.0    | Ide dari bank ide yang dipilih                           | ⬜ Belum      |
+| Iterasi | Isi singkat                                         | Status               |
+| ------- | --------------------------------------------------- | -------------------- |
+| 0       | Dokumen, repo, bot hidup di komputer sendiri        | ✅ Selesai           |
+| 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | ⬜ Belum             |
+| 2       | Mencatat pengeluaran lewat chat                     | ⬜ Belum             |
+| 3       | Struk PNG (rencana, harian, mingguan, bulanan)      | ⬜ Belum             |
+| 4       | Rekap otomatis, peringatan, hemat mingguan, Buffer  | ⬜ Belum             |
+| 5       | Pemasukan dan ubah pos setelah dikunci              | ⬜ Belum             |
+| 6       | Multi-user, retensi 3 bulan, hapus data             | ⬜ Belum             |
+| 7       | Deploy, bot hidup 24 jam (garis finis)              | ⬜ Belum             |
+| 8       | Form Mini App (opsional)                            | ⬜ Belum             |
+| v2.0    | Ide dari bank ide yang dipilih                      | ⬜ Belum             |
 
 Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
 
@@ -31,12 +31,12 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K18)
 - [x] PRD disetujui pemilik (v0.3, 17 Des 2026)
 - [x] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab atau dijadwalkan (sisa B1 punya jadwal, I7-01)
-- [ ] I0-01 Repo GitHub dibuat (private) dan terhubung dengan folder lokal
-- [ ] I0-02 Bot dibuat lewat BotFather; token di `.env`, tidak masuk repo
-- [ ] I0-03 Proyek Node.js + TypeScript dengan grammY dan Vitest berjalan lokal dan membalas `/start`
+- [x] I0-01 Repo GitHub dibuat (publik sejak 22 Des 2026) dan terhubung dengan folder lokal
+- [x] I0-02 Bot dibuat lewat BotFather; token di `.env`, tidak masuk repo
+- [x] I0-03 Proyek Node.js + TypeScript dengan grammY dan Vitest berjalan lokal dan membalas `/start`
 - [x] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
 - [x] I0-05 `CLAUDE.md`, template prompt iterasi, dan prompt Iterasi 0 dan 1
-- [ ] I0-06 CI GitHub Actions (lint, tipe, tes) dan perlindungan `main`
+- [x] I0-06 CI GitHub Actions (lint, tipe, tes) dan perlindungan `main`
 - [x] I0-07 Diagram Mermaid awal (use case, empat proses, state, ER, sequence)
 - [x] I0-08 `test_case.md` awal dan skrip UAT Iterasi 1
 
