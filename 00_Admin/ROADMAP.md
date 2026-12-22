@@ -47,7 +47,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 ## Iterasi 1 — Menyusun rencana bulan
 
 - [x] I1-01 Pengguna baru dibuat otomatis; data terikat ke chat pengguna; grup diabaikan
-- [ ] I1-02 Zona waktu (default WIB; WITA, WIT lewat `/zona`)
+- [x] I1-02 Zona waktu (default WIB; WITA, WIT lewat `/zona`)
 - [ ] I1-03 `/setup`: saldo awal dan tanggal mulai; jumlah hari aktif tampil
 - [ ] I1-04 Tambah pos lewat tombol dan teks satu baris (nama, kategori, nominal, satuan, jumlah kali)
 - [ ] I1-05 Ubah dan hapus pos; tolak nama kembar; pos Buffer otomatis

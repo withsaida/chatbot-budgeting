@@ -6,7 +6,7 @@ Terinspirasi proyek [Monthly Budgeting](https://withsaida.github.io/monthly-budg
 
 ## Status
 
-Iterasi 0 (persiapan). Kerangka proyek sudah ada dan bot dev membalas `/start`; fitur anggaran dimulai di Iterasi 1. Lihat `00_Admin/ROADMAP.md` untuk progres.
+Iterasi 1 (menyusun rencana bulan) sedang dikerjakan. Yang sudah jalan: `/start` membuat pengguna, `/zona` memilih WIB, WITA, atau WIT, dan bot hanya melayani chat pribadi. Lihat `00_Admin/ROADMAP.md` untuk progres.
 
 ## Rencana fitur
 
@@ -48,7 +48,7 @@ Buka `.env` dengan editor teks, lalu isi `BOT_TOKEN=` dengan token bot dev (jang
 | `npm test` | Jalankan tes |
 | `npm run build` lalu `npm start` | Bangun dan jalankan versi produksi |
 
-Kirim `/start` ke bot dev di Telegram; bot membalas dengan teks pengembangan.
+Kirim `/start` ke bot dev di Telegram; bot membalas dengan teks pengembangan. Data disimpan di `01_Kode/bot/data/bot.db` (tidak ikut repo; lokasinya bisa diganti lewat `DATABASE_PATH`).
 
 ## Keamanan
 

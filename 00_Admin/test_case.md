@@ -77,7 +77,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-065 | Ubah pos | Hapus satu jatah | Gym 4 ke 3 kali | Kuota 150.000; 50.000 kembali ke dana belum dialokasikan | 19, K39 | I5-03 | Unit | ⬜ |
 | TC-066 | Ubah pos | Jatah di bawah yang terpakai | Gym sudah 3 kali, turunkan ke 2 | Ditolak dengan pesan jelas | 19, K39 | I5-03 | Unit | ⬜ |
 | TC-067 | Ubah pos | Total melebihi saldo | Naikkan nominal hingga alokasi melebihi saldo awal + pemasukan | Ditolak, kurang Rp X | 19 | I5-03 | Unit | ⬜ |
-| TC-068 | Waktu | Zona waktu bawaan dan ganti | `/zona` ke WITA | Rekap 23.00 mengikuti WITA | 18 | I1-02 | Skenario | ⬜ |
+| TC-068 | Waktu | Zona waktu bawaan dan ganti | `/zona` ke WITA | Rekap 23.00 mengikuti WITA | 18 | I1-02 | Skenario | 🟨 |
 | TC-069 | Waktu | Catatan 23.30 masuk hari itu | Catat 23.30 WIB | Masuk hari itu dan ikut rekap mingguan; bot memberi tahu rekap harian sudah terkirim (K38) | 18 | I2-06 | Skenario | ⬜ |
 | TC-070 | Jadwal | Rekap terkirim sekali | Penjadwal berjalan dua kali pada menit 23.00 | Satu rekap | - | I4-01 | Skenario | ⬜ |
 | TC-071 | Jadwal | Bot mati lalu hidup | Mati 22.50, hidup 23.20 hari yang sama | Rekap terkirim satu kali | - | I4-01 | Skenario | ⬜ |
