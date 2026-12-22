@@ -40,6 +40,8 @@ Di akhir beri tahu langkah UAT U1-03, U1-06, U1-07, U1-08.
 
 ## Prompt C: pos, urutan korban, dan kunci (I1-04, I1-05, I1-09, I1-10)
 
+> Tambahan 22 Des 2026: pos baru bisa dibuat di sini, jadi penyambungan I1-06, I1-07, dan I1-08 ke bot (ringkasan alokasi, tombol Kunci, penolakan, pop-up dana belum dialokasikan) ikut Prompt C, termasuk UAT U1-06 sampai U1-08. Fungsi hitungnya sudah dibuat di PR Prompt B.
+
 ~~~
 Kerjakan I1-04, I1-05, I1-09, dan I1-10 dari ROADMAP.
 
