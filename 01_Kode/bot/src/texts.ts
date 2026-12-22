@@ -1,5 +1,6 @@
 import type { Plan } from './db/plans.js';
 import type { StoredPos } from './db/pos.js';
+import type { ExpenseRecord } from './db/records.js';
 import type { AmountError, EntryResult } from './lib/amount.js';
 import {
   activeDays,
@@ -108,7 +109,56 @@ function bufferLine(bufferAmount: number, spent: number): string {
   return shortfall > 0 ? `${line}, kurang ${formatRupiah(shortfall)}.` : `${line}.`;
 }
 
+const sumOf = (records: readonly ExpenseRecord[]) =>
+  records.reduce((sum, record) => sum + record.amount, 0);
+
+/** Catatan satu hari, dikelompokkan per kategori lalu per pos. */
+function daySummary(
+  date: string,
+  list: readonly StoredPos[],
+  records: readonly ExpenseRecord[],
+): string {
+  const blocks = (Object.keys(CATEGORY_TITLES) as Category[]).flatMap((category) => {
+    const used = list
+      .filter((pos) => pos.category === category)
+      .map((pos) => ({ pos, own: records.filter((record) => record.posId === pos.id) }))
+      .filter((item) => item.own.length > 0);
+    if (used.length === 0) return [];
+
+    const total = sumOf(used.flatMap((item) => item.own));
+    const lines = used.flatMap(({ pos, own }) => {
+      const spent = sumOf(own);
+      // Catatan di Buffer adalah pengeluaran Lainnya (K24).
+      if (pos.system) {
+        const notes = own.map((record) => `    ${record.note}  ${formatRupiah(record.amount)}`);
+        return [`  Lainnya  ${formatRupiah(spent)}`, ...notes];
+      }
+      if (pos.unit !== 'harian') return [`  ${pos.name}  ${formatRupiah(spent)}`];
+      const { over, excess } = dayStatus(spent, pos.amount);
+      const status = over ? `LEWAT ${formatRupiah(excess)}` : 'aman';
+      return [
+        `  ${pos.name}  ${formatRupiah(spent)} (batas ${formatRupiah(pos.amount)}, ${status})`,
+      ];
+    });
+    return [[`${CATEGORY_TITLES[category]}  ${formatRupiah(total)}`, ...lines].join('\n')];
+  });
+
+  return [
+    `Pengeluaran ${formatDate(date)}`,
+    ...blocks,
+    `Total hari ini: ${formatRupiah(sumOf(records))}`,
+  ].join('\n\n');
+}
+
 export const texts = {
+  daySummary,
+  emptyDay: 'Belum ada pengeluaran tercatat hari ini.',
+  lockFirst: 'Kunci dulu rencana kamu lewat /pos, baru pengeluaran bisa dicatat.',
+  nothingToUndo: 'Belum ada catatan yang bisa dibatalkan.',
+  undone: (record: ExpenseRecord, name: string, rest: number) =>
+    `Dibatalkan: ${formatRupiah(record.amount)} di ${name} (${formatDate(record.date)}).\n${name} hari itu sekarang ${formatRupiah(rest)}.`,
+  undoneOther: (record: ExpenseRecord, bufferAmount: number, spent: number) =>
+    `Dibatalkan: ${formatRupiah(record.amount)} Lainnya (${record.note}, ${formatDate(record.date)}).\n${bufferLine(bufferAmount, spent)}`,
   recorded,
   recordedOther: (amount: number, note: string, bufferAmount: number, spent: number) =>
     `Tercatat ${formatRupiah(amount)} sebagai Lainnya (${note}), diambil dari Buffer.\n${bufferLine(bufferAmount, spent)}`,

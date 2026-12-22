@@ -66,8 +66,8 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I2-01 Catat lewat teks bebas (`makan 25000`, `25rb`, `1jt`); balasan menyebut total pos hari itu terhadap batas
 - [x] I2-02 Pos tidak dikenali atau ambigu: tombol pilih pos, terakhir "Lainnya (di luar pos)"
 - [x] I2-03 Nominal tidak valid ditolak dengan pesan jelas
-- [ ] I2-04 `/hari` menampilkan catatan hari ini (teks dulu)
-- [ ] I2-05 `/undo` membatalkan catatan terakhir
+- [x] I2-04 `/hari` menampilkan catatan hari ini (teks dulu)
+- [x] I2-05 `/undo` membatalkan catatan terakhir
 - [x] I2-06 Catatan disimpan menurut tanggal lokal pengguna
 - [x] I2-07 Lainnya: catatan wajib, diambil dari Buffer
 

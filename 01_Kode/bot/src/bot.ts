@@ -2,6 +2,7 @@ import { Bot, GrammyError, InlineKeyboard } from 'grammy';
 import type { Db } from './db/database.js';
 import { registerAddPos, addFromLine } from './handlers/addPos.js';
 import { createSession } from './handlers/context.js';
+import { registerDay } from './handlers/day.js';
 import { answerEdit, registerEditPos } from './handlers/editPos.js';
 import { registerLock } from './handlers/lock.js';
 import { registerOrder } from './handlers/order.js';
@@ -92,6 +93,7 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
   registerLock(privateOnly, session);
   registerOrder(privateOnly, session);
   registerRecord(privateOnly, session);
+  registerDay(privateOnly, session);
 
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;
