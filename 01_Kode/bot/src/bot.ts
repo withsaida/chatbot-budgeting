@@ -1,7 +1,10 @@
 import { Bot, GrammyError, InlineKeyboard } from 'grammy';
 import type { Db } from './db/database.js';
+import { createPlanStore } from './db/plans.js';
 import { createUserStore } from './db/users.js';
-import { DEFAULT_TIMEZONE, TIMEZONE_CODES, type TimezoneCode } from './lib/timezone.js';
+import { parseAmount } from './lib/amount.js';
+import { activeDays } from './lib/plan.js';
+import { DEFAULT_TIMEZONE, localDate, TIMEZONE_CODES, type TimezoneCode } from './lib/timezone.js';
 import { texts } from './texts.js';
 
 export interface BotOptions {
@@ -20,9 +23,18 @@ const timezoneButton = new RegExp(`^zona:(${TIMEZONE_CODES.join('|')})$`);
 export function createBot({ token, db, now = () => new Date(), botInfo }: BotOptions): Bot {
   const bot = new Bot(token, botInfo ? { botInfo } : {});
   const users = createUserStore(db, now);
+  const plans = createPlanStore(db);
+  // Chat yang sedang ditanya saldo awal. Hilang saat bot dimulai ulang; cukup /setup lagi.
+  const awaitingBalance = new Set<number>();
 
   // Semua perintah dipasang di sini: grup dan channel tidak pernah sampai ke handler.
   const privateOnly = bot.chatType('private');
+
+  // Perintah apa pun membatalkan pertanyaan yang masih menunggu jawaban.
+  privateOnly.on('message:entities:bot_command', async (ctx, next) => {
+    awaitingBalance.delete(ctx.chat.id);
+    await next();
+  });
 
   privateOnly.command('start', async (ctx) => {
     users.ensureUser(ctx.chat.id);
@@ -47,6 +59,31 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
         error instanceof GrammyError && error.description.includes('message is not modified');
       if (!unchanged) throw error;
     }
+  });
+
+  privateOnly.command('setup', async (ctx) => {
+    users.ensureUser(ctx.chat.id);
+    awaitingBalance.add(ctx.chat.id);
+    await ctx.reply(texts.askStartingBalance);
+  });
+
+  privateOnly.on('message:text', async (ctx) => {
+    const chatId = ctx.chat.id;
+    if (!awaitingBalance.has(chatId)) return;
+
+    const amount = parseAmount(ctx.message.text);
+    if (!amount.ok) {
+      await ctx.reply(texts.amountError(amount.reason));
+      return;
+    }
+
+    awaitingBalance.delete(chatId);
+    const timezone = users.findUser(chatId)?.timezone ?? DEFAULT_TIMEZONE;
+    const startDate = localDate(now(), timezone);
+    const saved = plans.saveDraft(chatId, startDate, amount.value);
+    await ctx.reply(
+      saved ? texts.balanceSaved(amount.value, startDate, activeDays(startDate)) : texts.planLocked,
+    );
   });
 
   return bot;

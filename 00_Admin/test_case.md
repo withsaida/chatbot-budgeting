@@ -10,28 +10,28 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 
 | ID | Kelompok | Uji | Masukan | Hasil yang diharapkan | Aturan | Roadmap | Lapisan | Status |
 | -- | -------- | --- | ------- | --------------------- | ------ | ------- | ------- | ------ |
-| TC-001 | Parsing | Nominal polos | `25000` | 25.000 | 20 | I2-01 | Unit | ⬜ |
-| TC-002 | Parsing | Titik ribuan | `25.000` | 25.000 | 20 | I2-01 | Unit | ⬜ |
-| TC-003 | Parsing | Singkatan rb dan k | `25rb`, `25k` | 25.000 dan 25.000 | 20 | I2-01 | Unit | ⬜ |
-| TC-004 | Parsing | Juta dan desimal | `1jt`, `2,5jt`, `25,5rb` | 1.000.000; 2.500.000; 25.500 | 20 | I1-03 | Unit | ⬜ |
-| TC-005 | Parsing | Nominal nol atau negatif | `makan 0`, `makan -5000` | Ditolak dengan pesan jelas | 20 | I2-03 | Unit | ⬜ |
-| TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | ⬜ |
-| TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | ⬜ |
-| TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | ⬜ |
+| TC-001 | Parsing | Nominal polos | `25000` | 25.000 | 20 | I2-01 | Unit | ✅ |
+| TC-002 | Parsing | Titik ribuan | `25.000` | 25.000 | 20 | I2-01 | Unit | ✅ |
+| TC-003 | Parsing | Singkatan rb dan k | `25rb`, `25k` | 25.000 dan 25.000 | 20 | I2-01 | Unit | ✅ |
+| TC-004 | Parsing | Juta dan desimal | `1jt`, `2,5jt`, `25,5rb` | 1.000.000; 2.500.000; 25.500 | 20 | I1-03 | Unit | ✅ |
+| TC-005 | Parsing | Nominal nol atau negatif | `makan 0`, `makan -5000` | Ditolak dengan pesan jelas | 20 | I2-03 | Unit | 🟨 |
+| TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | 🟨 |
+| TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | 🟨 |
+| TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | 🟨 |
 | TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ⬜ |
 | TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ⬜ |
 | TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ⬜ |
 | TC-012 | Pos | Nama kembar | Tambah `makan` setelah `Makan` | Ditolak: Nama pos sudah ada | - | I1-05 | Unit | ⬜ |
 | TC-013 | Pos | Buffer tidak bisa dihapus atau diganti nama | Hapus atau ubah nama Buffer | Ditolak; tombol hapus tidak ada | 15 | I1-05 | Skenario | ⬜ |
-| TC-014 | Hitung | Hari aktif mulai tanggal 1 | Mulai 1 Des 2026 | 31 hari | 2 | I1-03 | Unit | ⬜ |
-| TC-015 | Hitung | Hari aktif mulai tengah bulan | Mulai 17 Des 2026 | 15 hari | 2 | I1-03 | Unit | ⬜ |
-| TC-016 | Hitung | Bulan pendek | Mulai 1 Feb 2027 | 28 hari | 2 | I1-03 | Unit | ⬜ |
-| TC-017 | Hitung | Total pos tiap hari | Makan 20.000, mulai tgl 1 dan tgl 17 | 620.000 dan 300.000 | 3 | I1-06 | Unit | ⬜ |
-| TC-018 | Hitung | Total pos per kali | Gym 50.000 x 4 | 200.000 | 3 | I1-06 | Unit | ⬜ |
-| TC-019 | Hitung | Persentase sisa terbesar | [1.550.000, 510.000, 500.000] | 61%, 20%, 19% (jumlah 100) | 16 | I1-06 | Unit | ⬜ |
-| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | ⬜ |
-| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | ⬜ |
-| TC-022 | Validasi | Alokasi pas | Saldo sama dengan alokasi | Tidak ada pop-up; boleh kunci | 6 | I1-08 | Unit | ⬜ |
+| TC-014 | Hitung | Hari aktif mulai tanggal 1 | Mulai 1 Des 2026 | 31 hari | 2 | I1-03 | Unit | ✅ |
+| TC-015 | Hitung | Hari aktif mulai tengah bulan | Mulai 17 Des 2026 | 15 hari | 2 | I1-03 | Unit | ✅ |
+| TC-016 | Hitung | Bulan pendek | Mulai 1 Feb 2027 | 28 hari | 2 | I1-03 | Unit | ✅ |
+| TC-017 | Hitung | Total pos tiap hari | Makan 20.000, mulai tgl 1 dan tgl 17 | 620.000 dan 300.000 | 3 | I1-06 | Unit | ✅ |
+| TC-018 | Hitung | Total pos per kali | Gym 50.000 x 4 | 200.000 | 3 | I1-06 | Unit | ✅ |
+| TC-019 | Hitung | Persentase sisa terbesar | [1.550.000, 510.000, 500.000] | 61%, 20%, 19% (jumlah 100) | 16 | I1-06 | Unit | ✅ |
+| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | 🟨 |
+| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | 🟨 |
+| TC-022 | Validasi | Alokasi pas | Saldo sama dengan alokasi | Tidak ada pop-up; boleh kunci | 6 | I1-08 | Unit | ✅ |
 | TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ⬜ |
 | TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ⬜ |
 | TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ⬜ |
@@ -102,6 +102,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-090 | Struk | Nama pos panjang | Nama 60 karakter | Dipotong dengan ... | - | I3-05 | Snapshot | ⬜ |
 | TC-091 | Struk | Nama berkas unduhan | Unduh struk harian 16 Des | `2026-12-16_harian.png` | K26 | I3-07 | Skenario | ⬜ |
 | TC-092 | Keamanan | Token tidak di repo | Periksa `git status` dan riwayat | `.env` tidak muncul; token tidak ada di riwayat | - | I0-02, I7-05 | Skenario | ✅ |
+| TC-093 | Parsing | Bentuk tambahan | `2.5jt`, `25 rb`, `Rp 25000` | 2.500.000; 25.000; 25.000 | 20 | I1-03 | Unit | ✅ |
 
 Legenda status: ⬜ belum · 🟨 tes sudah ditulis · ✅ lulus · ❌ gagal.
 

@@ -6,7 +6,7 @@ Terinspirasi proyek [Monthly Budgeting](https://withsaida.github.io/monthly-budg
 
 ## Status
 
-Iterasi 1 (menyusun rencana bulan) sedang dikerjakan. Yang sudah jalan: `/start` membuat pengguna, `/zona` memilih WIB, WITA, atau WIT, dan bot hanya melayani chat pribadi. Lihat `00_Admin/ROADMAP.md` untuk progres.
+Iterasi 1 (menyusun rencana bulan) sedang dikerjakan. Yang sudah jalan: `/start` membuat pengguna, `/zona` memilih WIB, WITA, atau WIT, `/setup` menyimpan saldo awal dan menampilkan hari aktif, dan bot hanya melayani chat pribadi. Menyusun pos dan mengunci rencana belum ada. Lihat `00_Admin/ROADMAP.md` untuk progres.
 
 ## Rencana fitur
 
