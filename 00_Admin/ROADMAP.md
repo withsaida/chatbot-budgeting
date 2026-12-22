@@ -50,7 +50,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-02 Zona waktu (default WIB; WITA, WIT lewat `/zona`)
 - [x] I1-03 `/setup`: saldo awal dan tanggal mulai; jumlah hari aktif tampil
 - [x] I1-04 Tambah pos lewat tombol dan teks satu baris (nama, kategori, nominal, satuan, jumlah kali)
-- [ ] I1-05 Ubah dan hapus pos; tolak nama kembar; pos Buffer otomatis
+- [x] I1-05 Ubah dan hapus pos; tolak nama kembar; pos Buffer otomatis
 - [x] I1-06 Total pos, total per kategori, total alokasi, persentase kategori
 - [ ] I1-07 Alokasi melebihi saldo awal: kunci ditolak, kekurangan dan pos berlebih ditandai
 - [ ] I1-08 Alokasi kurang dari saldo awal: pop-up dana belum dialokasikan

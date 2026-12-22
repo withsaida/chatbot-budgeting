@@ -2,6 +2,7 @@ import { Bot, GrammyError, InlineKeyboard } from 'grammy';
 import type { Db } from './db/database.js';
 import { registerAddPos, addFromLine } from './handlers/addPos.js';
 import { createSession } from './handlers/context.js';
+import { answerEdit, registerEditPos } from './handlers/editPos.js';
 import { showPlan } from './handlers/views.js';
 import { parseAmount } from './lib/amount.js';
 import { activeDays } from './lib/plan.js';
@@ -82,6 +83,7 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
   });
 
   registerAddPos(privateOnly, session);
+  registerEditPos(privateOnly, session);
 
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;
@@ -89,7 +91,8 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
     // Perintah yang tidak dikenal tidak dianggap sebagai pos.
     if (text.startsWith('/')) return;
 
-    if (questions.get(chatId)?.kind === 'saldo') {
+    const question = questions.get(chatId);
+    if (question?.kind === 'saldo') {
       const amount = parseAmount(text);
       if (!amount.ok) {
         await ctx.reply(texts.amountError(amount.reason));
@@ -113,6 +116,10 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
       return;
     }
     posStore.ensureBuffer(plan.id);
+    if (question) {
+      await answerEdit(ctx, session, plan, question, text);
+      return;
+    }
     await addFromLine(ctx, session, plan, text);
   });
 

@@ -18,7 +18,8 @@ async function continueDraft(
   const chatId = ctx.chat.id;
   const { name, category, unit, amount, times } = draft;
 
-  if (session.posStore.nameTaken(plan.id, name)) {
+  // "Lainnya" adalah pos Buffer juga (K11).
+  if (session.posStore.nameTaken(plan.id, name) || name.toLowerCase() === 'lainnya') {
     session.drafts.delete(chatId);
     await ctx.reply(texts.nameTaken);
     return;

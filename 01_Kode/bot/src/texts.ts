@@ -85,6 +85,14 @@ export const texts = {
   planSummary,
   posLine,
   posAdded: (name: string) => `Pos ${name} tersimpan.`,
+  posUpdated: 'Pos diperbarui.',
+  posRemoved: (name: string) => `Pos ${name} dihapus.`,
+  timesError: 'Jumlah kalinya harus angka 1 sampai 999.',
+  askEdit: {
+    nominal: (name: string) => `Berapa nominal baru untuk ${name}?`,
+    nama: (name: string) => `Apa nama baru untuk ${name}?`,
+    kali: (name: string) => `${name} mau berapa kali sebulan? Ketik angkanya.`,
+  },
   nameTaken: 'Nama pos sudah ada.',
   posLineError: (reason: PosLineError) => `${posLineErrors[reason]} Contoh: ${LINE_EXAMPLE}.`,
   askCategory: (name: string, amount: number) =>
