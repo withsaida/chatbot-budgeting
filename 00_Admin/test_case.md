@@ -48,7 +48,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-036 | Jatah | Jatah habis | Gym ke-5 (50.000) pada jatah 4 kali | Buffer berkurang 50.000; pesan Jatah Gym sudah habis, dana Rp 50.000 diambil dari Buffer; kalimat penutup harian tidak berubah | 13 | I4-08 | Unit | ⬜ |
 | TC-037 | Jatah | Jatah habis saat Buffer kurang | Gym ke-5 dengan Buffer 20.000 | Buffer jadi 0; kekurangan 30.000 masuk K34 | 13, 24 | I4-08 | Unit | ⬜ |
 | TC-038 | Undo | Undo setelah jatah habis | `/undo` setelah TC-036 | Catatan hilang dan Buffer kembali 50.000 | - | I2-05 | Skenario | ⬜ |
-| TC-039 | Undo | Undo biasa | `/undo` | Catatan terakhir hilang, total berkurang | - | I2-05 | Skenario | ✅ |
+| TC-039 | Undo | Undo biasa | `/undo`, pilih catatan, Hapus, Ya | Catatan itu hilang, total berkurang | - | I2-05 | Skenario | ✅ |
 | TC-040 | Persentase | Jatah tidak dihitung | Hari hanya berisi Gym | Persentase tidak tampil (K20) | 16 | I4-02 | Unit | ⬜ |
 | TC-041 | Persentase | Dua kategori punya pengeluaran biasa | Makan 25.000 dan Kopi 10.000 | Persentase tampil, jumlah 100 | 16 | I4-02 | Unit | ⬜ |
 | TC-042 | Rekap harian | Penutup menyebut penyebab | Makan lewat 5.000 | Di atas batas: Makan (+5.000). Mohon sesuaikan pengeluaran di hari berikutnya. | 11 | I4-02 | Snapshot | ⬜ |

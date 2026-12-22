@@ -14,7 +14,8 @@ export type PrivateComposer = Composer<PrivateContext>;
 export type Question =
   | { kind: 'saldo' }
   | { kind: 'nominal' | 'kali'; posId: number }
-  | { kind: 'catatan'; amount: number };
+  | { kind: 'catatan'; amount: number }
+  | { kind: 'ubah'; recordId: number };
 
 export function createSession(db: Db, now: () => Date) {
   const users = createUserStore(db, now);

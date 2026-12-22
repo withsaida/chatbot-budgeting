@@ -10,7 +10,7 @@ Dijalankan oleh Saida di Telegram sungguhan, dengan bot **dev**. Versi 0.1 · 22
 | U2-02 | Pos tidak dikenal | TC-029, 030 | I2-02 |
 | U2-03 | Nominal tidak valid | TC-005, 006, 007 | I2-03 |
 | U2-04 | Catatan hari ini | - | I2-04 |
-| U2-05 | Batalkan catatan terakhir | TC-039 | I2-05 |
+| U2-05 | Ubah atau hapus catatan hari ini | TC-039 | I2-05 |
 | U2-06 | Tanggal lokal | TC-069 | I2-06 |
 | U2-07 | Lainnya | TC-031, 032, 033, 034 | I2-07 |
 
@@ -34,9 +34,13 @@ Dijalankan oleh Saida di Telegram sungguhan, dengan bot **dev**. Versi 0.1 · 22
 - **When** kamu mengirim `/hari`.
 - **Then** total per pos, per kategori, dan total hari ini sama dengan jumlah catatanmu.
 
-## U2-05 Batalkan catatan terakhir
-- **When** kamu mengirim `/undo`, lalu `/hari`.
-- **Then** bot menyebut catatan yang dibatalkan dan total berkurang sebesar itu.
+## U2-05 Ubah atau hapus catatan hari ini
+- **When** kamu mengirim `/undo`.
+- **Then** catatan hari ini tampil sebagai tombol, terbaru paling atas; belum ada yang terhapus.
+- **When** kamu memilih satu catatan, **Hapus**, **Batal**, lalu **Hapus** dan **Ya, hapus**.
+- **Then** **Batal** tidak menghapus; **Ya, hapus** menghapus catatan itu dan total berkurang sebesar itu.
+- **When** kamu memilih catatan lain, **Ubah nominal**, lalu mengetik angka baru.
+- **Then** total di `/hari` mengikuti angka baru.
 
 ## U2-06 Tanggal lokal
 - **When** kamu mencatat sesuatu lalu mengirim `/hari` di hari yang sama.

@@ -22,12 +22,10 @@ export function createRecordStore(db: Db) {
   const byDate = db.prepare<[number, string], ExpenseRecord>(
     `SELECT ${COLUMNS} ${OF_PLAN} AND tanggal = ? ORDER BY catatan.id`,
   );
-  const latest = db.prepare<[number], ExpenseRecord>(
-    `SELECT ${COLUMNS} ${OF_PLAN} ORDER BY catatan.id DESC LIMIT 1`,
-  );
   const other = db.prepare<[number], number>(
     `SELECT COALESCE(SUM(catatan.nominal), 0) ${OF_PLAN} AND jenis = 'lainnya'`,
   );
+  const update = db.prepare('UPDATE catatan SET nominal = ? WHERE id = ?');
   const remove = db.prepare('DELETE FROM catatan WHERE id = ?');
 
   return {
@@ -37,12 +35,12 @@ export function createRecordStore(db: Db) {
     listByDate(planId: number, date: string): ExpenseRecord[] {
       return byDate.all(planId, date);
     },
-    latest(planId: number): ExpenseRecord | undefined {
-      return latest.get(planId);
-    },
     /** Total pengeluaran Lainnya dalam rencana ini. */
     otherTotal(planId: number): number {
       return other.pluck().get(planId)!;
+    },
+    setAmount(id: number, amount: number): void {
+      update.run(amount, id);
     },
     remove(id: number): void {
       remove.run(id);

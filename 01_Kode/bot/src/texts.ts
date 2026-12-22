@@ -150,15 +150,41 @@ function daySummary(
   ].join('\n\n');
 }
 
+const MAX_LABEL_NOTE = 30;
+
+const nameOf = (record: ExpenseRecord, posName: string) =>
+  record.kind === 'lainnya' ? `Lainnya (${record.note})` : posName;
+
+/** Label tombol; catatan panjang dipotong supaya nominalnya tetap terbaca. */
+function recordLabel(record: ExpenseRecord, posName: string): string {
+  const note = record.note ?? '';
+  const short = note.length > MAX_LABEL_NOTE ? `${note.slice(0, MAX_LABEL_NOTE)}...` : note;
+  const name = record.kind === 'lainnya' ? `Lainnya (${short})` : posName;
+  return `${name} ${formatRupiah(record.amount)}`;
+}
+
+const describeRecord = (record: ExpenseRecord, posName: string) =>
+  `${formatRupiah(record.amount)} di ${nameOf(record, posName)} (${formatDate(record.date)})`;
+
 export const texts = {
+  bufferLine,
+  recordLabel,
+  chooseRecord: 'Catatan hari ini. Pilih yang mau diubah atau dihapus.',
+  nothingToUndo: 'Belum ada catatan hari ini.',
+  recordDetail: (record: ExpenseRecord, posName: string) => `${describeRecord(record, posName)}.`,
+  askNewAmount: (record: ExpenseRecord, posName: string) =>
+    `Berapa nominal yang benar untuk ${nameOf(record, posName)}?`,
+  confirmDeleteRecord: (record: ExpenseRecord, posName: string) =>
+    `Hapus ${describeRecord(record, posName)}?`,
+  deleted: (record: ExpenseRecord, posName: string) =>
+    `Dihapus: ${describeRecord(record, posName)}.`,
+  changed: (record: ExpenseRecord, posName: string, amount: number) =>
+    `Diubah: ${formatRupiah(record.amount)} menjadi ${formatRupiah(amount)} di ${nameOf(record, posName)} (${formatDate(record.date)}).`,
+  dayTotal: (posName: string, total: number) =>
+    `${posName} hari itu sekarang ${formatRupiah(total)}.`,
   daySummary,
   emptyDay: 'Belum ada pengeluaran tercatat hari ini.',
   lockFirst: 'Kunci dulu rencana kamu lewat /pos, baru pengeluaran bisa dicatat.',
-  nothingToUndo: 'Belum ada catatan yang bisa dibatalkan.',
-  undone: (record: ExpenseRecord, name: string, rest: number) =>
-    `Dibatalkan: ${formatRupiah(record.amount)} di ${name} (${formatDate(record.date)}).\n${name} hari itu sekarang ${formatRupiah(rest)}.`,
-  undoneOther: (record: ExpenseRecord, bufferAmount: number, spent: number) =>
-    `Dibatalkan: ${formatRupiah(record.amount)} Lainnya (${record.note}, ${formatDate(record.date)}).\n${bufferLine(bufferAmount, spent)}`,
   recorded,
   recordedOther: (amount: number, note: string, bufferAmount: number, spent: number) =>
     `Tercatat ${formatRupiah(amount)} sebagai Lainnya (${note}), diambil dari Buffer.\n${bufferLine(bufferAmount, spent)}`,

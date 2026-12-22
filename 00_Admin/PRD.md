@@ -187,7 +187,7 @@ Kesepakatan dari pembahasan grand idea (16 Des 2026), diperbarui 17 Des 2026 set
 | `/struk` | Struk rencana bulan ini |
 | `/masuk` | Catat pemasukan di tengah bulan |
 | `/ubah` | Ubah pos setelah dikunci |
-| `/undo` | Batalkan catatan terakhir |
+| `/undo` | Pilih catatan hari ini, lalu ubah nominal atau hapus (K43) |
 | `/zona` | Lihat atau ganti zona waktu |
 | `/hapus_data` | Hapus semua data pengguna (dengan konfirmasi) |
 | `/bantuan` | Daftar perintah |
@@ -232,7 +232,7 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | I2-02 | Pos tidak dikenali atau ambigu memunculkan tombol pilih pos; pilihan terakhir **Lainnya (di luar pos)**; pos Tabungan tidak ditawarkan | `kopi 15000` tanpa pos Kopi menampilkan tombol; memilih Lainnya membuka permintaan catatan |
 | I2-03 | Nominal tidak valid ditolak dengan pesan jelas (nol, negatif, lebih dari 12 digit, tidak ada angka) | `makan 0` dan `makan 9999999999999` ditolak |
 | I2-04 | `/hari` menampilkan catatan hari ini dengan total per pos dan per kategori (teks dulu) | Total sama dengan jumlah catatan |
-| I2-05 | `/undo` membatalkan catatan terakhir | Catatan terakhir hilang dan total berkurang |
+| I2-05 | `/undo` menampilkan catatan hari ini sebagai tombol (terbaru paling atas); catatan yang dipilih bisa diubah nominalnya atau dihapus dengan konfirmasi (K43) | Menghapus satu catatan mengurangi total sebesar itu; mengubah nominal mengubah total; catatan hari sebelumnya tidak bisa dipilih |
 | I2-06 | Catatan disimpan menurut tanggal lokal pengguna | Catatan 23.30 WIB tetap masuk hari itu |
 | I2-07 | Lainnya: pengeluaran di luar pos dicatat dari Buffer dengan catatan wajib; teks asal terisi otomatis sebagai catatan; `lainnya 25000` atau `buffer 25000` langsung meminta catatan | `sawer streamer 25000` lalu Lainnya mencatat Rp 25.000 dengan catatan "sawer streamer"; sisa Buffer berkurang 25.000; catatan kosong ditolak |
 

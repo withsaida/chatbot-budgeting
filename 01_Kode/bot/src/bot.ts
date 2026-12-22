@@ -3,6 +3,7 @@ import type { Db } from './db/database.js';
 import { registerAddPos, addFromLine } from './handlers/addPos.js';
 import { createSession } from './handlers/context.js';
 import { registerDay } from './handlers/day.js';
+import { answerRecordAmount, registerUndo } from './handlers/undo.js';
 import { answerEdit, registerEditPos } from './handlers/editPos.js';
 import { registerLock } from './handlers/lock.js';
 import { registerOrder } from './handlers/order.js';
@@ -94,6 +95,7 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
   registerOrder(privateOnly, session);
   registerRecord(privateOnly, session);
   registerDay(privateOnly, session);
+  registerUndo(privateOnly, session);
 
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;
@@ -122,12 +124,17 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
     const plan = session.currentPlan(chatId);
     if (!plan) return;
     if (plan.status === 'terkunci') {
-      if (question?.kind === 'catatan') await answerNote(ctx, session, plan, question.amount, text);
-      else await recordFromText(ctx, session, plan, text);
+      if (question?.kind === 'ubah') {
+        await answerRecordAmount(ctx, session, plan, question.recordId, text);
+      } else if (question?.kind === 'catatan') {
+        await answerNote(ctx, session, plan, question.amount, text);
+      } else {
+        await recordFromText(ctx, session, plan, text);
+      }
       return;
     }
     posStore.ensureBuffer(plan.id);
-    if (question && question.kind !== 'catatan') {
+    if (question?.kind === 'nominal' || question?.kind === 'kali') {
       await answerEdit(ctx, session, plan, question, text);
       return;
     }

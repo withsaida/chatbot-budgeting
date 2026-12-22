@@ -67,7 +67,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I2-02 Pos tidak dikenali atau ambigu: tombol pilih pos, terakhir "Lainnya (di luar pos)"
 - [x] I2-03 Nominal tidak valid ditolak dengan pesan jelas
 - [x] I2-04 `/hari` menampilkan catatan hari ini (teks dulu)
-- [x] I2-05 `/undo` membatalkan catatan terakhir
+- [x] I2-05 `/undo`: pilih catatan hari ini, ubah nominal atau hapus
 - [x] I2-06 Catatan disimpan menurut tanggal lokal pengguna
 - [x] I2-07 Lainnya: catatan wajib, diambil dari Buffer
 
