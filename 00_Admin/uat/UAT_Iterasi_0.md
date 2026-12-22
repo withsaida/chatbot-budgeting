@@ -4,15 +4,15 @@ Versi 0.1 · 17 Des 2026. Dijalankan Saida setelah PR Iterasi 0 dibuka.
 
 | ID | Skenario | Butir |
 | -- | -------- | ----- |
-| U0-01 | Repo privat dan terhubung | I0-01 |
+| U0-01 | Repo publik sejak 22 Des 2026 dan terhubung | I0-01 |
 | U0-02 | Token aman | I0-02 |
 | U0-03 | Bot membalas /start | I0-03 |
 | U0-04 | Papan dan issue Iterasi 1 | I0-04 |
 | U0-05 | CI menolak perubahan yang rusak | I0-06 |
 
-## U0-01 Repo privat dan terhubung
+## U0-01 Repo publik sejak 22 Des 2026 dan terhubung
 - **When** kamu membuka `github.com/withsaida/chatbot-budgeting`.
-- **Then** tertulis Private dan commit awal ada.
+- **Then** tertulis Public dan commit awal ada.
 
 ## U0-02 Token aman
 - **When** kamu menjalankan `git status` di folder proyek setelah mengisi `.env`.

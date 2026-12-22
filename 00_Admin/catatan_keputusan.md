@@ -48,6 +48,7 @@ Cara pakai: setiap keputusan baru dan setiap perubahan konsep dicatat di sini. B
 | K38 | Catatan yang masuk setelah rekap harian 23.00 (sebelum tengah malam) **tetap masuk hari itu** dan ikut rekap mingguan; bot memberi tahu bahwa rekap harian hari itu sudah terkirim dan struk tidak otomatis dikirim ulang | Bawaan Claude (detail yang bisa diubah dengan satu kata); menjawab B5 | 17 Des 2026 | Terkunci (bawaan, bisa diubah) |
 | K39 | **Hapus jatah pos per kali** (mis. Gym 4 jadi 3 kali) berlaku mulai hari ini; tidak boleh di bawah jumlah jatah yang sudah dipakai; kuota pos turun sebesar nilai satu jatah dan dananya kembali ke dana belum dialokasikan; hari lalu tidak berubah. Perubahan nominal atau satuan juga berlaku mulai hari ini | Pemilik menjelaskan maksud "ubah" adalah menghapus jatah; menjawab B8 | 17 Des 2026 | Terkunci (bawaan, bisa diubah) |
 | K40 | Bot **produksi** bernama **Mas Arta** dengan username `@Artakasbot` (sudah dibuat di BotFather; tokennya tidak dicatat di repo). Persona: juru catat keuangan yang kalem, sopan, sedikit bernuansa ndalem ("Monggo", "Nggih", "Sugeng rawuh"). Teks About, Description, dan daftar perintah sudah disiapkan; penyelarasan bahasa dan nada seluruh teks bot dilakukan belakangan (sebelum Iterasi 3 atau saat teks bot ditulis). Sapaan tetap "kamu" (K36). Bot **dev** terpisah dibuat untuk pengembangan | Pemilik memilih nama dan menyatakan bot ini untuk deploy; menjawab B3 | 17 Des 2026 | Terkunci (nama); nada bahasa menyusul |
+| K41 | Repo GitHub **publik** sejak 22 Des 2026 | Pemindaian riwayat repo tidak menemukan rahasia | 22 Des 2026 | Terkunci |
 
 ## B. Hal yang masih terbuka
 
@@ -63,6 +64,7 @@ Cara pakai: setiap keputusan baru dan setiap perubahan konsep dicatat di sini. B
 | 17 Des 2026 | Hasil mock interaktif: K20 sampai K28 ditambahkan; B4 terjawab (K21) dan B6 terjawab (K20) lalu dihapus dari bagian B; B9 dan B10 ditambahkan. PRD, spesifikasi struk, dan roadmap belum diperbarui (menyusul di PRD v0.2) |
 | 17 Des 2026 | Aturan kerja otomatis: K29 sampai K32 ditambahkan; K17 dikukuhkan; K18 dan K25 diperbarui; B2 dan B9 terjawab lalu dihapus dari bagian B; K33 (riwayat bulanan) ditambahkan; K23 disetujui; K34 (kekurangan Buffer memotong pos Sekunder menurut urutan korban) dikunci; K35 (Lainnya tanpa batas sendiri) menjawab B10; K36 (sapaan "kamu") menjawab B7; K40 (bot produksi Mas Arta, @Artakasbot) menjawab B3. PRD naik ke v0.2 dan roadmap disesuaikan |
 | 17 Des 2026 | PRD disetujui (v0.3). K37 (struk lewat web, kode berkedaluwarsa), K38 dan K39 (bawaan untuk B5 dan B8) ditambahkan; K29 direvisi; K19 dibuka. Sisa terbuka: B1 |
+| 22 Des 2026 | K41 ditambahkan: repo publik sejak 22 Des 2026, setelah pemindaian riwayat repo tidak menemukan rahasia. PRD (I0-01), UAT Iterasi 0 (U0-01), dan catatan langkah Iterasi 0 disesuaikan |
 
 ## Sumber pengecekan hosting (16 Des 2026)
 
