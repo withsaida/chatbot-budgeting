@@ -77,14 +77,14 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-065 | Ubah pos | Hapus satu jatah | Gym 4 ke 3 kali | Kuota 150.000; 50.000 kembali ke dana belum dialokasikan | 19, K39 | I5-03 | Unit | ⬜ |
 | TC-066 | Ubah pos | Jatah di bawah yang terpakai | Gym sudah 3 kali, turunkan ke 2 | Ditolak dengan pesan jelas | 19, K39 | I5-03 | Unit | ⬜ |
 | TC-067 | Ubah pos | Total melebihi saldo | Naikkan nominal hingga alokasi melebihi saldo awal + pemasukan | Ditolak, kurang Rp X | 19 | I5-03 | Unit | ⬜ |
-| TC-068 | Waktu | Zona waktu bawaan dan ganti | `/zona` ke WITA | Rekap 23.00 mengikuti WITA | 18 | I1-02 | Skenario | ⬜ |
+| TC-068 | Waktu | Zona waktu bawaan dan ganti | `/zona` ke WITA | Rekap 23.00 mengikuti WITA | 18 | I1-02 | Skenario | 🟨 |
 | TC-069 | Waktu | Catatan 23.30 masuk hari itu | Catat 23.30 WIB | Masuk hari itu dan ikut rekap mingguan; bot memberi tahu rekap harian sudah terkirim (K38) | 18 | I2-06 | Skenario | ⬜ |
 | TC-070 | Jadwal | Rekap terkirim sekali | Penjadwal berjalan dua kali pada menit 23.00 | Satu rekap | - | I4-01 | Skenario | ⬜ |
 | TC-071 | Jadwal | Bot mati lalu hidup | Mati 22.50, hidup 23.20 hari yang sama | Rekap terkirim satu kali | - | I4-01 | Skenario | ⬜ |
 | TC-072 | Jadwal | Tiga akun dua zona | 3 akun, WIB dan WITA | Masing-masing tiba pukul 23.00 lokalnya | - | I6-05 | Skenario | ⬜ |
 | TC-073 | Jadwal | Pergantian bulan | 31 Des 23.00 | Struk bulanan terkirim bersama rekap harian | - | I4-06 | Skenario | ⬜ |
-| TC-074 | Multi-user | Data terpisah | Dua akun berbeda | Tidak saling melihat data | - | I1-01 | Skenario | ⬜ |
-| TC-075 | Multi-user | Grup diabaikan | Kirim pesan di grup | Tidak ada respons | - | I6-04 | Skenario | ⬜ |
+| TC-074 | Multi-user | Data terpisah | Dua akun berbeda | Tidak saling melihat data | - | I1-01 | Skenario | ✅ |
+| TC-075 | Multi-user | Grup diabaikan | Kirim pesan di grup | Tidak ada respons | - | I6-04 | Skenario | ✅ |
 | TC-076 | Multi-user | Batas laju | Pesan beruntun berlebihan | Ditolak sementara | - | I6-04 | Skenario | ⬜ |
 | TC-077 | Retensi | Jendela 3 bulan | Data Jan sampai Mar, tanggal 1 April | Jan terhapus, Feb sampai Apr tetap | K15 | I6-02 | Unit | ⬜ |
 | TC-078 | Retensi | Hapus data dua langkah | `/hapus_data` lalu konfirmasi | Semua data hilang; `/pos` kosong | K15 | I6-03 | Skenario | ⬜ |

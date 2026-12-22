@@ -1,4 +1,5 @@
-import { Bot } from 'grammy';
+import { createBot } from './bot.js';
+import { openDatabase } from './db/database.js';
 import { texts } from './texts.js';
 
 const token = process.env['BOT_TOKEN']?.trim();
@@ -7,9 +8,8 @@ if (!token) {
   process.exit(1);
 }
 
-const bot = new Bot(token);
-
-bot.command('start', (ctx) => ctx.reply(texts.start));
+const db = openDatabase(process.env['DATABASE_PATH']?.trim() || 'data/bot.db');
+const bot = createBot({ token, db });
 
 bot.catch((err) => {
   // Hanya cetak pesan galat; objek galat grammY bisa memuat URL API yang berisi token.
@@ -23,3 +23,4 @@ process.once('SIGINT', () => void bot.stop());
 process.once('SIGTERM', () => void bot.stop());
 
 await bot.start({ onStart: (me) => console.log(`Bot berjalan sebagai @${me.username}`) });
+db.close();
