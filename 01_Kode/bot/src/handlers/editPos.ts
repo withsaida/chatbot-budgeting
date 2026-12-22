@@ -26,7 +26,7 @@ export async function answerEdit(
   ctx: PrivateContext,
   session: Session,
   plan: Plan,
-  question: Exclude<Question, { kind: 'saldo' }>,
+  question: Extract<Question, { posId: number }>,
   text: string,
 ): Promise<void> {
   const chatId = ctx.chat.id;

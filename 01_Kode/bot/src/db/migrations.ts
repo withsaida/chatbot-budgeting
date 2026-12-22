@@ -29,4 +29,13 @@ export const migrations: readonly string[] = [
      sistem        INTEGER NOT NULL DEFAULT 0
    );
    CREATE UNIQUE INDEX pos_nama_unik ON pos (rencana_id, nama COLLATE NOCASE)`,
+  `CREATE TABLE catatan (
+     id           INTEGER PRIMARY KEY AUTOINCREMENT,
+     pos_id       INTEGER NOT NULL REFERENCES pos (id) ON DELETE CASCADE,
+     tanggal      TEXT NOT NULL,
+     nominal      INTEGER NOT NULL CHECK (nominal > 0),
+     catatan_teks TEXT,
+     jenis        TEXT NOT NULL CHECK (jenis IN ('pos', 'lainnya')),
+     CHECK (jenis = 'pos' OR length(trim(catatan_teks)) > 0)
+   )`,
 ];

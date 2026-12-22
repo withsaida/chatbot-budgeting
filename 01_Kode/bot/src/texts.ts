@@ -1,6 +1,6 @@
 import type { Plan } from './db/plans.js';
 import type { StoredPos } from './db/pos.js';
-import type { AmountError } from './lib/amount.js';
+import type { AmountError, EntryResult } from './lib/amount.js';
 import {
   activeDays,
   categoryTotals,
@@ -11,6 +11,7 @@ import {
   type Category,
 } from './lib/plan.js';
 import type { PosLineError } from './lib/posInput.js';
+import { bufferState, dayStatus } from './lib/record.js';
 import { formatRupiah } from './lib/rupiah.js';
 import type { TimezoneCode } from './lib/timezone.js';
 
@@ -81,7 +82,45 @@ function planSummary(plan: Plan, list: readonly StoredPos[]): string {
   ].join('\n\n');
 }
 
+const ENTRY_EXAMPLE = 'makan 25000';
+
+type EntryError = Extract<EntryResult, { ok: false }>['reason'];
+
+const entryErrors: Record<EntryError, string> = {
+  ...amountErrors,
+  tanpa_nominal: 'Nominalnya belum ada.',
+  tanpa_nama: 'Nama posnya belum ada.',
+};
+
+/** Balasan setelah mencatat ke pos biasa. `limit` hanya ada untuk pos tiap hari. */
+function recorded(name: string, amount: number, todayTotal: number, limit?: number): string {
+  const first = `Tercatat ${formatRupiah(amount)} ke ${name}.`;
+  if (limit === undefined) return `${first}\nHari ini ${name} ${formatRupiah(todayTotal)}.`;
+
+  const { over, excess } = dayStatus(todayTotal, limit);
+  const status = over ? `LEWAT ${formatRupiah(excess)}` : 'aman';
+  return `${first}\nHari ini ${name} ${formatRupiah(todayTotal)} dari batas ${formatRupiah(limit)} (${status}).`;
+}
+
+function bufferLine(bufferAmount: number, spent: number): string {
+  const { remaining, shortfall } = bufferState(bufferAmount, spent);
+  const line = `Buffer sisa ${formatRupiah(remaining)}`;
+  return shortfall > 0 ? `${line}, kurang ${formatRupiah(shortfall)}.` : `${line}.`;
+}
+
 export const texts = {
+  recorded,
+  recordedOther: (amount: number, note: string, bufferAmount: number, spent: number) =>
+    `Tercatat ${formatRupiah(amount)} sebagai Lainnya (${note}), diambil dari Buffer.\n${bufferLine(bufferAmount, spent)}`,
+  entryError: (reason: EntryError) => `${entryErrors[reason]} Contoh: ${ENTRY_EXAMPLE}.`,
+  choosePosFor: (name: string, amount: number) =>
+    name
+      ? `Pos "${name}" belum ada. ${formatRupiah(amount)} masuk ke mana?`
+      : `${formatRupiah(amount)} masuk ke mana?`,
+  askNote: (amount: number) => `${formatRupiah(amount)} itu untuk beli apa? Ketik catatannya.`,
+  noteRequired: 'Catatannya wajib diisi. Beli apa?',
+  noteTooLong: 'Catatannya kepanjangan, maksimal 200 huruf.',
+  savingsNotRecorded: 'Pos Tabungan tidak menerima catatan harian karena uangnya sudah dipisahkan.',
   planSummary,
   victimOrder: (names: readonly string[]) =>
     names.length === 0
@@ -124,7 +163,6 @@ export const texts = {
     `${name} ${formatRupiah(amount)} itu tiap hari atau per kali? "Per kali" berarti 1 kali; kalau lebih, ketik misalnya x4.`,
   buttonExpired: 'Tombol itu sudah tidak berlaku.',
   noPlan: 'Kamu belum punya rencana bulan ini. Mulai dengan /setup.',
-  recordingNotReady: 'Rencana kamu sudah dikunci. Pencatatan pengeluaran belum tersedia.',
   askStartingBalance:
     'Berapa saldo awal kamu bulan ini? Ketik nominalnya, misalnya 2500000, 2.500.000, atau 2,5jt.',
   amountError: (reason: AmountError) =>

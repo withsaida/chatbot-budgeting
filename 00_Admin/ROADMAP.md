@@ -12,7 +12,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkap dan bukti selesa
 | ------- | --------------------------------------------------- | -------------------- |
 | 0       | Dokumen, repo, bot hidup di komputer sendiri        | ✅ Selesai           |
 | 1       | Menyusun rencana bulan: saldo, pos, validasi, kunci | ✅ Selesai           |
-| 2       | Mencatat pengeluaran lewat chat                     | ⬜ Belum             |
+| 2       | Mencatat pengeluaran lewat chat                     | 🟨 Sedang dikerjakan |
 | 3       | Struk PNG (rencana, harian, mingguan, bulanan)      | ⬜ Belum             |
 | 4       | Rekap otomatis, peringatan, hemat mingguan, Buffer  | ⬜ Belum             |
 | 5       | Pemasukan dan ubah pos setelah dikunci              | ⬜ Belum             |
@@ -63,13 +63,13 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 ## Iterasi 2 — Mencatat pengeluaran
 
-- [ ] I2-01 Catat lewat teks bebas (`makan 25000`, `25rb`, `1jt`); balasan menyebut total pos hari itu terhadap batas
-- [ ] I2-02 Pos tidak dikenali atau ambigu: tombol pilih pos, terakhir "Lainnya (di luar pos)"
-- [ ] I2-03 Nominal tidak valid ditolak dengan pesan jelas
+- [x] I2-01 Catat lewat teks bebas (`makan 25000`, `25rb`, `1jt`); balasan menyebut total pos hari itu terhadap batas
+- [x] I2-02 Pos tidak dikenali atau ambigu: tombol pilih pos, terakhir "Lainnya (di luar pos)"
+- [x] I2-03 Nominal tidak valid ditolak dengan pesan jelas
 - [ ] I2-04 `/hari` menampilkan catatan hari ini (teks dulu)
 - [ ] I2-05 `/undo` membatalkan catatan terakhir
-- [ ] I2-06 Catatan disimpan menurut tanggal lokal pengguna
-- [ ] I2-07 Lainnya: catatan wajib, diambil dari Buffer
+- [x] I2-06 Catatan disimpan menurut tanggal lokal pengguna
+- [x] I2-07 Lainnya: catatan wajib, diambil dari Buffer
 
 **Selesai kalau:** satu pesan singkat langsung tercatat, dan `/hari` menampilkan total yang benar per pos dan per kategori.
 
