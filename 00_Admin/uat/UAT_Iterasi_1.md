@@ -77,15 +77,15 @@ Dijalankan oleh Saida di Telegram sungguhan, dengan bot **dev** (bukan bot produ
 
 | ID | Lulus / Gagal | Catatan |
 | -- | ------------- | ------- |
-| U1-01 | | |
-| U1-02 | | |
-| U1-03 | | |
-| U1-04 | | |
-| U1-05 | | |
-| U1-06 | | |
-| U1-07 | | |
-| U1-08 | | |
-| U1-09 | | |
-| U1-10 | | |
+| U1-01 | Lulus | Teks /start tentang data yang disimpan dan masa simpan belum ada (I6-01) |
+| U1-02 | Lulus | |
+| U1-03 | Lulus | |
+| U1-04 | Lulus | |
+| U1-05 | Lulus | |
+| U1-06 | Lulus | |
+| U1-07 | Lulus | |
+| U1-08 | Lulus | |
+| U1-09 | Lulus | Tautan struk belum berlaku sampai Iterasi 3 |
+| U1-10 | Lulus | |
 
-Tanggal UAT: ____ · Dijalankan oleh: Saida · Keputusan: Merge / Perbaiki dulu
+Tanggal UAT: 22 Des 2026 · Dijalankan oleh: Saida · Keputusan: Merge
