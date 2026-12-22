@@ -14,10 +14,10 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-002 | Parsing | Titik ribuan | `25.000` | 25.000 | 20 | I2-01 | Unit | ✅ |
 | TC-003 | Parsing | Singkatan rb dan k | `25rb`, `25k` | 25.000 dan 25.000 | 20 | I2-01 | Unit | ✅ |
 | TC-004 | Parsing | Juta dan desimal | `1jt`, `2,5jt`, `25,5rb` | 1.000.000; 2.500.000; 25.500 | 20 | I1-03 | Unit | ✅ |
-| TC-005 | Parsing | Nominal nol atau negatif | `makan 0`, `makan -5000` | Ditolak dengan pesan jelas | 20 | I2-03 | Unit | 🟨 |
-| TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | 🟨 |
-| TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | 🟨 |
-| TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | 🟨 |
+| TC-005 | Parsing | Nominal nol atau negatif | `makan 0`, `makan -5000` | Ditolak dengan pesan jelas | 20 | I2-03 | Unit | ✅ |
+| TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | ✅ |
+| TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | ✅ |
+| TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | ✅ |
 | TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ✅ |
 | TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ✅ |
 | TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ✅ |
@@ -36,19 +36,19 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ✅ |
 | TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ✅ |
 | TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ✅ |
-| TC-027 | Catat | Total hari terhadap batas | `makan 10000` lalu `makan 15000` | Total 25.000 dari batas 20.000; LEWAT 5.000 | 10 | I2-01 | Skenario | ⬜ |
-| TC-028 | Catat | Tepat di batas | Makan total 20.000 sehari | Aman (lewat hanya bila lebih dari nominal) | 10 | I2-01 | Unit | ⬜ |
-| TC-029 | Catat | Pos tak dikenal | `kopi 15000` tanpa pos Kopi | Tombol pos, pilihan terakhir Lainnya | - | I2-02 | Skenario | ⬜ |
-| TC-030 | Catat | Pos Tabungan tidak ditawarkan | Lihat tombol pos | Tabungan tidak ada | 8 | I2-02 | Skenario | ⬜ |
-| TC-031 | Lainnya | Catatan wajib | Pilih Lainnya, catatan kosong | Ditolak; catatan harus diisi | 22 | I2-07 | Skenario | ⬜ |
-| TC-032 | Lainnya | Teks asal jadi catatan | `sawer streamer 25000` lalu Lainnya | Tercatat 25.000, catatan sawer streamer, Buffer berkurang 25.000 | 22 | I2-07 | Skenario | ⬜ |
-| TC-033 | Lainnya | Ketik lainnya atau buffer langsung | `lainnya 25000`, `buffer 25000` | Bot meminta catatan lalu mencatat ke Buffer | 22 | I2-07 | Skenario | ⬜ |
-| TC-034 | Lainnya | Buffer Rp 0 | Lainnya 50.000 saat Buffer 0 | Tidak ditolak (K35); kekurangan 50.000 masuk perhitungan K34 | 24 | I2-07 | Unit | ⬜ |
+| TC-027 | Catat | Total hari terhadap batas | `makan 10000` lalu `makan 15000` | Total 25.000 dari batas 20.000; LEWAT 5.000 | 10 | I2-01 | Skenario | ✅ |
+| TC-028 | Catat | Tepat di batas | Makan total 20.000 sehari | Aman (lewat hanya bila lebih dari nominal) | 10 | I2-01 | Unit | ✅ |
+| TC-029 | Catat | Pos tak dikenal | `kopi 15000` tanpa pos Kopi | Tombol pos, pilihan terakhir Lainnya | - | I2-02 | Skenario | ✅ |
+| TC-030 | Catat | Pos Tabungan tidak ditawarkan | Lihat tombol pos | Tabungan tidak ada | 8 | I2-02 | Skenario | ✅ |
+| TC-031 | Lainnya | Catatan wajib | Pilih Lainnya, catatan kosong | Ditolak; catatan harus diisi | 22 | I2-07 | Skenario | ✅ |
+| TC-032 | Lainnya | Teks asal jadi catatan | `sawer streamer 25000` lalu Lainnya | Tercatat 25.000, catatan sawer streamer, Buffer berkurang 25.000 | 22 | I2-07 | Skenario | ✅ |
+| TC-033 | Lainnya | Ketik lainnya atau buffer langsung | `lainnya 25000`, `buffer 25000` | Bot meminta catatan lalu mencatat ke Buffer | 22 | I2-07 | Skenario | ✅ |
+| TC-034 | Lainnya | Buffer Rp 0 | Lainnya 50.000 saat Buffer 0 | Tidak ditolak (K35); kekurangan 50.000 masuk perhitungan K34 | 24 | I2-07 | Unit | 🟨 |
 | TC-035 | Jatah | Jatah dan rupiah terpakai | Gym 2 catatan 50.000 | jatah 2 dari 4 kali, Rp 100.000 dari Rp 200.000 | 13 | I4-04 | Unit | ⬜ |
 | TC-036 | Jatah | Jatah habis | Gym ke-5 (50.000) pada jatah 4 kali | Buffer berkurang 50.000; pesan Jatah Gym sudah habis, dana Rp 50.000 diambil dari Buffer; kalimat penutup harian tidak berubah | 13 | I4-08 | Unit | ⬜ |
 | TC-037 | Jatah | Jatah habis saat Buffer kurang | Gym ke-5 dengan Buffer 20.000 | Buffer jadi 0; kekurangan 30.000 masuk K34 | 13, 24 | I4-08 | Unit | ⬜ |
 | TC-038 | Undo | Undo setelah jatah habis | `/undo` setelah TC-036 | Catatan hilang dan Buffer kembali 50.000 | - | I2-05 | Skenario | ⬜ |
-| TC-039 | Undo | Undo biasa | `/undo` | Catatan terakhir hilang, total berkurang | - | I2-05 | Skenario | ⬜ |
+| TC-039 | Undo | Undo biasa | `/undo`, pilih catatan, Hapus, Ya | Catatan itu hilang, total berkurang | - | I2-05 | Skenario | ✅ |
 | TC-040 | Persentase | Jatah tidak dihitung | Hari hanya berisi Gym | Persentase tidak tampil (K20) | 16 | I4-02 | Unit | ⬜ |
 | TC-041 | Persentase | Dua kategori punya pengeluaran biasa | Makan 25.000 dan Kopi 10.000 | Persentase tampil, jumlah 100 | 16 | I4-02 | Unit | ⬜ |
 | TC-042 | Rekap harian | Penutup menyebut penyebab | Makan lewat 5.000 | Di atas batas: Makan (+5.000). Mohon sesuaikan pengeluaran di hari berikutnya. | 11 | I4-02 | Snapshot | ⬜ |
@@ -78,7 +78,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-066 | Ubah pos | Jatah di bawah yang terpakai | Gym sudah 3 kali, turunkan ke 2 | Ditolak dengan pesan jelas | 19, K39 | I5-03 | Unit | ⬜ |
 | TC-067 | Ubah pos | Total melebihi saldo | Naikkan nominal hingga alokasi melebihi saldo awal + pemasukan | Ditolak, kurang Rp X | 19 | I5-03 | Unit | ⬜ |
 | TC-068 | Waktu | Zona waktu bawaan dan ganti | `/zona` ke WITA | Rekap 23.00 mengikuti WITA | 18 | I1-02 | Skenario | 🟨 |
-| TC-069 | Waktu | Catatan 23.30 masuk hari itu | Catat 23.30 WIB | Masuk hari itu dan ikut rekap mingguan; bot memberi tahu rekap harian sudah terkirim (K38) | 18 | I2-06 | Skenario | ⬜ |
+| TC-069 | Waktu | Catatan 23.30 masuk hari itu | Catat 23.30 WIB | Masuk hari itu dan ikut rekap mingguan; bot memberi tahu rekap harian sudah terkirim (K38) | 18 | I2-06 | Skenario | 🟨 |
 | TC-070 | Jadwal | Rekap terkirim sekali | Penjadwal berjalan dua kali pada menit 23.00 | Satu rekap | - | I4-01 | Skenario | ⬜ |
 | TC-071 | Jadwal | Bot mati lalu hidup | Mati 22.50, hidup 23.20 hari yang sama | Rekap terkirim satu kali | - | I4-01 | Skenario | ⬜ |
 | TC-072 | Jadwal | Tiga akun dua zona | 3 akun, WIB dan WITA | Masing-masing tiba pukul 23.00 lokalnya | - | I6-05 | Skenario | ⬜ |
