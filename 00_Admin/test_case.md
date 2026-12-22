@@ -101,7 +101,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-089 | Struk | 30 pos | Rencana 30 pos | Tetap rapi, kertas memanjang | - | I3-05 | Snapshot | ⬜ |
 | TC-090 | Struk | Nama pos panjang | Nama 60 karakter | Dipotong dengan ... | - | I3-05 | Snapshot | ⬜ |
 | TC-091 | Struk | Nama berkas unduhan | Unduh struk harian 16 Des | `2026-12-16_harian.png` | K26 | I3-07 | Skenario | ⬜ |
-| TC-092 | Keamanan | Token tidak di repo | Periksa `git status` dan riwayat | `.env` tidak muncul; token tidak ada di riwayat | - | I0-02, I7-05 | Skenario | ⬜ |
+| TC-092 | Keamanan | Token tidak di repo | Periksa `git status` dan riwayat | `.env` tidak muncul; token tidak ada di riwayat | - | I0-02, I7-05 | Skenario | ✅ |
 
 Legenda status: ⬜ belum · 🟨 tes sudah ditulis · ✅ lulus · ❌ gagal.
 

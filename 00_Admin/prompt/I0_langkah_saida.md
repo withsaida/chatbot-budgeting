@@ -23,6 +23,7 @@ Claude Code tidak boleh membuat akun, token, atau mengubah pengaturan repo untuk
 4. `git commit -m "chore: initial project docs"`
 5. `gh repo create withsaida/chatbot-budgeting --private --source=. --remote=origin --push`
 6. Buka repo di GitHub dan pastikan statusnya **Private**.
+   - Catatan: repo ini kemudian dijadikan publik sejak 22 Des 2026 (K41). Langkah 5 dan 6 dibiarkan sebagai catatan sejarah.
 
 ## D. Buat dua bot di Telegram (I0-02)
 

@@ -200,7 +200,7 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 
 | ID    | Yang harus bisa | Bukti selesai |
 | ----- | --------------- | ------------- |
-| I0-01 | Repo GitHub dibuat (private) dan terhubung dengan folder lokal | Repo ada, commit pertama masuk |
+| I0-01 | Repo GitHub dibuat (publik sejak 22 Des 2026) dan terhubung dengan folder lokal | Repo ada, commit pertama masuk |
 | I0-02 | Bot dibuat lewat BotFather; token disimpan di `.env`, tidak masuk repo | `.env` tidak muncul di `git status`; token tidak ada di riwayat commit |
 | I0-03 | Proyek Node.js + TypeScript dengan grammY dan Vitest berjalan di komputer sendiri | `npm run dev` menjalankan bot yang membalas `/start`; `npm test` berjalan |
 | I0-04 | Papan GitHub Projects dan Issue Iterasi 1 dibuat | Papan dan daftar issue ada |
