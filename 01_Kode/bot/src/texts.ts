@@ -83,6 +83,14 @@ function planSummary(plan: Plan, list: readonly StoredPos[]): string {
 
 export const texts = {
   planSummary,
+  victimOrder: (names: readonly string[]) =>
+    names.length === 0
+      ? 'Belum ada pos Sekunder selain Buffer.'
+      : [
+          'Urutan korban: kalau Buffer tidak cukup, pos nomor 1 dipotong lebih dulu.',
+          ...names.map((name, index) => `${index + 1}. ${name}`),
+          'Tekan ⬆ untuk memajukan pos.',
+        ].join('\n'),
   rupiah: formatRupiah,
   overBudget: (shortfall: number, lines: readonly string[]) =>
     [

@@ -35,7 +35,7 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ✅ |
 | TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ✅ |
 | TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ✅ |
-| TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ⬜ |
+| TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ✅ |
 | TC-027 | Catat | Total hari terhadap batas | `makan 10000` lalu `makan 15000` | Total 25.000 dari batas 20.000; LEWAT 5.000 | 10 | I2-01 | Skenario | ⬜ |
 | TC-028 | Catat | Tepat di batas | Makan total 20.000 sehari | Aman (lewat hanya bila lebih dari nominal) | 10 | I2-01 | Unit | ⬜ |
 | TC-029 | Catat | Pos tak dikenal | `kopi 15000` tanpa pos Kopi | Tombol pos, pilihan terakhir Lainnya | - | I2-02 | Skenario | ⬜ |

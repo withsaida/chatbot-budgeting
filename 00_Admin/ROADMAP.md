@@ -55,7 +55,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-07 Alokasi melebihi saldo awal: kunci ditolak, kekurangan dan pos berlebih ditandai
 - [x] I1-08 Alokasi kurang dari saldo awal: pop-up dana belum dialokasikan
 - [x] I1-09 Kunci rencana, pesan sisihkan tabungan, tombol "Sudah kusisihkan"
-- [ ] I1-10 Urutan korban pos Sekunder (bawaan dari bawah, bisa diubah)
+- [x] I1-10 Urutan korban pos Sekunder (bawaan dari bawah, bisa diubah)
 
 **Selesai kalau:** aku bisa menyusun rencana satu bulan lewat chat, bot menolak alokasi yang melebihi saldo, dan setelah dikunci saldo awal tidak bisa diubah.
 

@@ -4,6 +4,7 @@ import { registerAddPos, addFromLine } from './handlers/addPos.js';
 import { createSession } from './handlers/context.js';
 import { answerEdit, registerEditPos } from './handlers/editPos.js';
 import { registerLock } from './handlers/lock.js';
+import { registerOrder } from './handlers/order.js';
 import { showPlan } from './handlers/views.js';
 import { parseAmount } from './lib/amount.js';
 import { activeDays } from './lib/plan.js';
@@ -73,7 +74,8 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
     await ctx.reply(texts.askStartingBalance);
   });
 
-  privateOnly.command('pos', async (ctx) => {
+  // /ubah untuk mengubah pos setelah dikunci menyusul di I5-03; urutan korban sudah bisa.
+  privateOnly.command(['pos', 'ubah'], async (ctx) => {
     const plan = session.currentPlan(ctx.chat.id);
     if (!plan) {
       await ctx.reply(texts.noPlan);
@@ -86,6 +88,7 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
   registerAddPos(privateOnly, session);
   registerEditPos(privateOnly, session);
   registerLock(privateOnly, session);
+  registerOrder(privateOnly, session);
 
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;

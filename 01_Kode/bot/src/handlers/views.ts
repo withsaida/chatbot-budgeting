@@ -17,5 +17,6 @@ export async function showPlan(
     for (const pos of list) keyboard.text(`Ubah ${pos.name}`, `pos:${pos.id}`).row();
     keyboard.text('Kunci rencana', 'lock:check').row();
   }
+  keyboard.text('Urutan korban', 'view:order');
   await ctx.reply(heading ? `${heading}\n\n${summary}` : summary, { reply_markup: keyboard });
 }
