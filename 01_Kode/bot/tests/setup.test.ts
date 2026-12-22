@@ -65,7 +65,7 @@ describe('I1-03 /setup', () => {
 
       await send(input);
 
-      expect(plans.findPlan(111, '2026-12')).toEqual({
+      expect(plans.findPlan(111, '2026-12')).toMatchObject({
         month: '2026-12',
         startingBalance: 2_500_000,
         startDate: '2026-12-17',

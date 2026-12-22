@@ -22,10 +22,12 @@ flowchart TD
     b7["Kunci saldo awal dan simpan rencana"]
     b8["Kirim tautan struk rencana dan ringkasan teks"]
   end
-  a1 --> b1 --> a2 --> a3 --> a4 --> b2 --> b3
+  a1 --> b1 --> a2 --> a3 --> a4 --> a5 --> a6 --> b2 --> b3
   b3 -->|"ya"| b4 --> a4
   b3 -->|"tidak"| b5
-  b5 -->|"ya"| b6 --> a5
-  b5 -->|"tidak"| a5
-  a5 --> a6 --> b7 --> b8 --> a7 --> a12
+  b5 -->|"ya"| b6
+  b5 -->|"tidak"| b7
+  b6 -->|"Biarkan"| b7
+  b6 -->|"Jadikan Buffer atau Tambah ke pos"| a4
+  b7 --> b8 --> a7 --> a12
 ```

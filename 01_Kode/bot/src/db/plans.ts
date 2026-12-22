@@ -1,6 +1,7 @@
 import type { Db } from './database.js';
 
 export interface Plan {
+  id: number;
   /** YYYY-MM */
   month: string;
   startingBalance: number;
@@ -18,11 +19,16 @@ export function createPlanStore(db: Db) {
        WHERE status = 'draf'`,
   );
   const select = db.prepare<[number, string], Plan>(
-    `SELECT bulan AS month, saldo_awal AS startingBalance, tanggal_mulai AS startDate, status
+    `SELECT id, bulan AS month, saldo_awal AS startingBalance, tanggal_mulai AS startDate, status
      FROM rencana WHERE chat_id = ? AND bulan = ?`,
   );
 
+  const lock = db.prepare("UPDATE rencana SET status = 'terkunci' WHERE id = ?");
+
   return {
+    lock(planId: number): void {
+      lock.run(planId);
+    },
     /** Mengembalikan false bila rencana bulan itu sudah terkunci. */
     saveDraft(chatId: number, startDate: string, startingBalance: number): boolean {
       const result = upsert.run(chatId, startDate.slice(0, 7), startingBalance, startDate);

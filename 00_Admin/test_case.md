@@ -18,24 +18,24 @@ Setiap test case (TC) menyebut aturan hitung di PRD (nomor atau K), butir roadma
 | TC-006 | Parsing | Terlalu panjang | `makan 9999999999999` (13 digit) | Ditolak (maksimal 12 digit) | 20 | I2-03 | Unit | 🟨 |
 | TC-007 | Parsing | Tanpa angka | `makan` | Ditolak, bot meminta nominal | 20 | I2-03 | Unit | 🟨 |
 | TC-008 | Parsing | Urutan nama dan angka | `makan 25000`, `25.000 makan` | Keduanya tercatat ke Makan | - | I2-01 | Unit | 🟨 |
-| TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ⬜ |
-| TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ⬜ |
-| TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ⬜ |
-| TC-012 | Pos | Nama kembar | Tambah `makan` setelah `Makan` | Ditolak: Nama pos sudah ada | - | I1-05 | Unit | ⬜ |
-| TC-013 | Pos | Buffer tidak bisa dihapus atau diganti nama | Hapus atau ubah nama Buffer | Ditolak; tombol hapus tidak ada | 15 | I1-05 | Skenario | ⬜ |
+| TC-009 | Parsing pos | Teks satu baris tiap hari | `makan 20rb/hari pokok` | Pos Makan, Pokok, tiap hari, 20.000 | 3 | I1-04 | Unit | ✅ |
+| TC-010 | Parsing pos | Teks satu baris per kali | `gym 50rb x4 sekunder` | Pos Gym, Sekunder, per kali, 50.000 x 4 | 3 | I1-04 | Unit | ✅ |
+| TC-011 | Parsing pos | Kategori tidak disebut | `kos 900rb` | Bot menanyakan kategori lewat tombol | 3 | I1-04 | Skenario | ✅ |
+| TC-012 | Pos | Nama kembar | Tambah `makan` setelah `Makan` | Ditolak: Nama pos sudah ada | - | I1-05 | Unit | ✅ |
+| TC-013 | Pos | Buffer tidak bisa dihapus atau diganti nama | Hapus atau ubah nama Buffer | Ditolak; tombol hapus tidak ada | 15 | I1-05 | Skenario | ✅ |
 | TC-014 | Hitung | Hari aktif mulai tanggal 1 | Mulai 1 Des 2026 | 31 hari | 2 | I1-03 | Unit | ✅ |
 | TC-015 | Hitung | Hari aktif mulai tengah bulan | Mulai 17 Des 2026 | 15 hari | 2 | I1-03 | Unit | ✅ |
 | TC-016 | Hitung | Bulan pendek | Mulai 1 Feb 2027 | 28 hari | 2 | I1-03 | Unit | ✅ |
 | TC-017 | Hitung | Total pos tiap hari | Makan 20.000, mulai tgl 1 dan tgl 17 | 620.000 dan 300.000 | 3 | I1-06 | Unit | ✅ |
 | TC-018 | Hitung | Total pos per kali | Gym 50.000 x 4 | 200.000 | 3 | I1-06 | Unit | ✅ |
 | TC-019 | Hitung | Persentase sisa terbesar | [1.550.000, 510.000, 500.000] | 61%, 20%, 19% (jumlah 100) | 16 | I1-06 | Unit | ✅ |
-| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | 🟨 |
-| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | 🟨 |
+| TC-020 | Validasi | Alokasi melebihi saldo | Saldo 1.750.000, alokasi 2.500.000 | Kunci ditolak, kurang 750.000, pos Sekunder terbesar lebih dulu dengan tombol Ubah | 6 | I1-07 | Skenario | ✅ |
+| TC-021 | Validasi | Alokasi kurang dari saldo | Saldo 2.500.000, alokasi 1.750.000 | Pop-up dana belum dialokasikan Rp 750.000; boleh kunci | 6 | I1-08 | Skenario | ✅ |
 | TC-022 | Validasi | Alokasi pas | Saldo sama dengan alokasi | Tidak ada pop-up; boleh kunci | 6 | I1-08 | Unit | ✅ |
-| TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ⬜ |
-| TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ⬜ |
-| TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ⬜ |
-| TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ⬜ |
+| TC-023 | Kunci | Pesan tabungan | Kunci dengan pos Tabungan 1.000.000 | Pesan sisihkan Rp 1.000.000 dan tombol Sudah kusisihkan | 7 | I1-09 | Skenario | ✅ |
+| TC-024 | Kunci | Tanpa pos Tabungan | Kunci tanpa Tabungan | Pesan tabungan tidak muncul | 7 | I1-09 | Skenario | ✅ |
+| TC-025 | Kunci | Saldo awal terkunci | Ubah saldo awal setelah kunci | Ditolak | K13 | I1-09 | Skenario | ✅ |
+| TC-026 | Urutan korban | Bawaan dan ubah | Pos Sekunder Kopi, Jajan, Gym | Bawaan dari pos paling bawah; bisa diubah; Buffer tidak ada dalam urutan | 24 | I1-10 | Unit | ✅ |
 | TC-027 | Catat | Total hari terhadap batas | `makan 10000` lalu `makan 15000` | Total 25.000 dari batas 20.000; LEWAT 5.000 | 10 | I2-01 | Skenario | ⬜ |
 | TC-028 | Catat | Tepat di batas | Makan total 20.000 sehari | Aman (lewat hanya bila lebih dari nominal) | 10 | I2-01 | Unit | ⬜ |
 | TC-029 | Catat | Pos tak dikenal | `kopi 15000` tanpa pos Kopi | Tombol pos, pilihan terakhir Lainnya | - | I2-02 | Skenario | ⬜ |

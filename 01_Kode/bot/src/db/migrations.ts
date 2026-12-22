@@ -17,4 +17,16 @@ export const migrations: readonly string[] = [
      status        TEXT NOT NULL DEFAULT 'draf' CHECK (status IN ('draf', 'terkunci')),
      UNIQUE (chat_id, bulan)
    )`,
+  `CREATE TABLE pos (
+     id            INTEGER PRIMARY KEY AUTOINCREMENT,
+     rencana_id    INTEGER NOT NULL REFERENCES rencana (id) ON DELETE CASCADE,
+     nama          TEXT NOT NULL,
+     kategori      TEXT NOT NULL CHECK (kategori IN ('pokok', 'sekunder', 'tabungan')),
+     satuan        TEXT NOT NULL CHECK (satuan IN ('harian', 'per_kali')),
+     nominal       INTEGER NOT NULL CHECK (nominal >= 0),
+     jumlah_kali   INTEGER NOT NULL DEFAULT 1 CHECK (jumlah_kali >= 1),
+     urutan_korban INTEGER,
+     sistem        INTEGER NOT NULL DEFAULT 0
+   );
+   CREATE UNIQUE INDEX pos_nama_unik ON pos (rencana_id, nama COLLATE NOCASE)`,
 ];

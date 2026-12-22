@@ -1,4 +1,16 @@
+import type { Plan } from './db/plans.js';
+import type { StoredPos } from './db/pos.js';
 import type { AmountError } from './lib/amount.js';
+import {
+  activeDays,
+  categoryTotals,
+  largestRemainder,
+  posTotal,
+  totalAllocation,
+  unallocated,
+  type Category,
+} from './lib/plan.js';
+import type { PosLineError } from './lib/posInput.js';
 import { formatRupiah } from './lib/rupiah.js';
 import type { TimezoneCode } from './lib/timezone.js';
 
@@ -18,13 +30,107 @@ function formatDate(isoDate: string): string {
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
 
+const LINE_EXAMPLE = 'makan 20rb/hari pokok, atau gym 50rb x4 sekunder';
+
+const posLineErrors: Record<PosLineError, string> = {
+  ...amountErrors,
+  format: 'Aku belum bisa membaca pos itu.',
+  tanpa_nama: 'Nama posnya belum ada.',
+  nama_panjang: 'Nama posnya kepanjangan, maksimal 60 huruf.',
+  kali: 'Jumlah kalinya harus 1 sampai 999.',
+};
+
+const CATEGORY_TITLES: Record<Category, string> = {
+  pokok: 'POKOK',
+  sekunder: 'SEKUNDER',
+  tabungan: 'TABUNGAN',
+};
+
+function posDetail(pos: StoredPos, days: number): string {
+  if (pos.system) return 'dana cadangan';
+  const amount = formatRupiah(pos.amount);
+  return pos.unit === 'harian' ? `${days} hari @ ${amount}` : `jatah ${pos.times} kali @ ${amount}`;
+}
+
+const posLine = (pos: StoredPos, days: number) =>
+  `${pos.name}  ${formatRupiah(posTotal(pos, days))} (${posDetail(pos, days)})`;
+
+/** Persentase di ringkasan ini adalah komposisi alokasi (aturan hitung butir 16). */
+function planSummary(plan: Plan, list: readonly StoredPos[]): string {
+  const days = activeDays(plan.startDate);
+  const totals = categoryTotals(list, days);
+  const categories = Object.keys(CATEGORY_TITLES) as Category[];
+  const percents = largestRemainder(categories.map((category) => totals[category]));
+
+  const blocks = categories.flatMap((category, index) => {
+    const own = list.filter((pos) => pos.category === category);
+    if (own.length === 0) return [];
+    const title = `${CATEGORY_TITLES[category]}  ${formatRupiah(totals[category])} (${percents[index]}%)`;
+    return [[title, ...own.map((pos) => `  ${posLine(pos, days)}`)].join('\n')];
+  });
+
+  const allocated = totalAllocation(list, days);
+  const rest = unallocated({ startingBalance: plan.startingBalance, income: 0, allocated });
+  return [
+    `Saldo awal: ${formatRupiah(plan.startingBalance)} (${days} hari aktif)`,
+    ...blocks,
+    [
+      `Total alokasi: ${formatRupiah(allocated)}`,
+      rest >= 0 ? `Belum dialokasikan: ${formatRupiah(rest)}` : `Kurang: ${formatRupiah(-rest)}`,
+    ].join('\n'),
+  ].join('\n\n');
+}
+
 export const texts = {
+  planSummary,
+  victimOrder: (names: readonly string[]) =>
+    names.length === 0
+      ? 'Belum ada pos Sekunder selain Buffer.'
+      : [
+          'Urutan korban: kalau Buffer tidak cukup, pos nomor 1 dipotong lebih dulu.',
+          ...names.map((name, index) => `${index + 1}. ${name}`),
+          'Tekan ⬆ untuk memajukan pos.',
+        ].join('\n'),
+  rupiah: formatRupiah,
+  overBudget: (shortfall: number, lines: readonly string[]) =>
+    [
+      `Belum bisa dikunci, kurang ${formatRupiah(shortfall)}.`,
+      'Pilih pos yang mau kamu kurangi:',
+      ...lines,
+    ].join('\n'),
+  unallocated: (rest: number) =>
+    `Dana sebesar ${formatRupiah(rest)} belum dialokasikan.\nKalau pilih "Biarkan", rencana langsung dikunci dengan dana itu tetap belum dialokasikan, dan saldo awal tidak bisa diubah lagi.`,
+  chooseToAdd: 'Pilih pos yang mau kamu tambah, lalu ubah nominal atau jumlah kalinya.',
+  locked: 'Rencana terkunci.',
+  setAsideSavings: (amount: number) =>
+    `Sekarang silakan langsung sisihkan ${formatRupiah(amount)} ke celengan/rekening tabungan kamu.`,
+  savingsDone: 'Sip, tabungan kamu sudah dipisahkan.',
+  posLine,
+  posAdded: (name: string) => `Pos ${name} tersimpan.`,
+  posUpdated: 'Pos diperbarui.',
+  choosePos: 'Pilih pos yang mau diubah.',
+  confirmDelete: (name: string) => `Hapus pos ${name}?`,
+  posRemoved: (name: string) => `Pos ${name} dihapus.`,
+  timesError: 'Jumlah kalinya harus angka 1 sampai 999.',
+  askEdit: {
+    nominal: (name: string) => `Berapa nominal baru untuk ${name}?`,
+    kali: (name: string) => `${name} mau berapa kali sebulan? Ketik angkanya.`,
+  },
+  nameTaken: 'Nama pos sudah ada.',
+  posLineError: (reason: PosLineError) => `${posLineErrors[reason]} Contoh: ${LINE_EXAMPLE}.`,
+  askCategory: (name: string, amount: number) =>
+    `${name} ${formatRupiah(amount)} masuk kategori apa?`,
+  askUnit: (name: string, amount: number) =>
+    `${name} ${formatRupiah(amount)} itu tiap hari atau per kali? "Per kali" berarti 1 kali; kalau lebih, ketik misalnya x4.`,
+  buttonExpired: 'Tombol itu sudah tidak berlaku.',
+  noPlan: 'Kamu belum punya rencana bulan ini. Mulai dengan /setup.',
+  recordingNotReady: 'Rencana kamu sudah dikunci. Pencatatan pengeluaran belum tersedia.',
   askStartingBalance:
     'Berapa saldo awal kamu bulan ini? Ketik nominalnya, misalnya 2500000, 2.500.000, atau 2,5jt.',
   amountError: (reason: AmountError) =>
     `${amountErrors[reason]} Coba lagi, misalnya 2500000, 2.500.000, atau 2,5jt.`,
   balanceSaved: (amount: number, startDate: string, days: number) =>
-    `Saldo awal ${formatRupiah(amount)} tersimpan.\nMulai ${formatDate(startDate)}, ada ${days} hari aktif sampai akhir bulan.`,
+    `Saldo awal ${formatRupiah(amount)} tersimpan.\nMulai ${formatDate(startDate)}, ada ${days} hari aktif sampai akhir bulan.\n\nSekarang tambahkan pos satu per satu, misalnya ${LINE_EXAMPLE}. Lihat daftarnya dengan /pos.`,
   planLocked: 'Rencana bulan ini sudah dikunci, saldo awal tidak bisa diubah.',
   timezone: (code: TimezoneCode) =>
     `Zona waktu kamu sekarang: ${code}.\nTanggal kamu dihitung mengikuti zona ini. Mau ganti? Pilih di bawah.`,

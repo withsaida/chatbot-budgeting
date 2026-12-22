@@ -17,7 +17,7 @@ const DOT_DECIMAL = /^(\d+)\.(\d{1,2})(rb|k|jt)$/;
 const MULTIPLIERS: Record<string, number> = { rb: 1_000, k: 1_000, jt: 1_000_000 };
 
 /** Membuang "Rp" di depan angka dan menempelkan akhiran: "Rp 25 rb" menjadi "25rb" (K42). */
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text
     .trim()
     .toLowerCase()

@@ -1,10 +1,14 @@
 import { Bot, GrammyError, InlineKeyboard } from 'grammy';
 import type { Db } from './db/database.js';
-import { createPlanStore } from './db/plans.js';
-import { createUserStore } from './db/users.js';
+import { registerAddPos, addFromLine } from './handlers/addPos.js';
+import { createSession } from './handlers/context.js';
+import { answerEdit, registerEditPos } from './handlers/editPos.js';
+import { registerLock } from './handlers/lock.js';
+import { registerOrder } from './handlers/order.js';
+import { showPlan } from './handlers/views.js';
 import { parseAmount } from './lib/amount.js';
 import { activeDays } from './lib/plan.js';
-import { DEFAULT_TIMEZONE, localDate, TIMEZONE_CODES, type TimezoneCode } from './lib/timezone.js';
+import { DEFAULT_TIMEZONE, TIMEZONE_CODES, type TimezoneCode } from './lib/timezone.js';
 import { texts } from './texts.js';
 
 export interface BotOptions {
@@ -22,17 +26,16 @@ const timezoneButton = new RegExp(`^zona:(${TIMEZONE_CODES.join('|')})$`);
 
 export function createBot({ token, db, now = () => new Date(), botInfo }: BotOptions): Bot {
   const bot = new Bot(token, botInfo ? { botInfo } : {});
-  const users = createUserStore(db, now);
-  const plans = createPlanStore(db);
-  // Chat yang sedang ditanya saldo awal. Hilang saat bot dimulai ulang; cukup /setup lagi.
-  const awaitingBalance = new Set<number>();
+  const session = createSession(db, now);
+  const { users, plans, posStore, questions, drafts } = session;
 
   // Semua perintah dipasang di sini: grup dan channel tidak pernah sampai ke handler.
   const privateOnly = bot.chatType('private');
 
   // Perintah apa pun membatalkan pertanyaan yang masih menunggu jawaban.
   privateOnly.on('message:entities:bot_command', async (ctx, next) => {
-    awaitingBalance.delete(ctx.chat.id);
+    questions.delete(ctx.chat.id);
+    drafts.delete(ctx.chat.id);
     await next();
   });
 
@@ -63,27 +66,66 @@ export function createBot({ token, db, now = () => new Date(), botInfo }: BotOpt
 
   privateOnly.command('setup', async (ctx) => {
     users.ensureUser(ctx.chat.id);
-    awaitingBalance.add(ctx.chat.id);
+    if (session.currentPlan(ctx.chat.id)?.status === 'terkunci') {
+      await ctx.reply(texts.planLocked);
+      return;
+    }
+    questions.set(ctx.chat.id, { kind: 'saldo' });
     await ctx.reply(texts.askStartingBalance);
   });
 
+  // /ubah untuk mengubah pos setelah dikunci menyusul di I5-03; urutan korban sudah bisa.
+  privateOnly.command(['pos', 'ubah'], async (ctx) => {
+    const plan = session.currentPlan(ctx.chat.id);
+    if (!plan) {
+      await ctx.reply(texts.noPlan);
+      return;
+    }
+    posStore.ensureBuffer(plan.id);
+    await showPlan(ctx, session, plan);
+  });
+
+  registerAddPos(privateOnly, session);
+  registerEditPos(privateOnly, session);
+  registerLock(privateOnly, session);
+  registerOrder(privateOnly, session);
+
   privateOnly.on('message:text', async (ctx) => {
     const chatId = ctx.chat.id;
-    if (!awaitingBalance.has(chatId)) return;
+    const text = ctx.message.text;
+    // Perintah yang tidak dikenal tidak dianggap sebagai pos.
+    if (text.startsWith('/')) return;
 
-    const amount = parseAmount(ctx.message.text);
-    if (!amount.ok) {
-      await ctx.reply(texts.amountError(amount.reason));
+    const question = questions.get(chatId);
+    if (question?.kind === 'saldo') {
+      const amount = parseAmount(text);
+      if (!amount.ok) {
+        await ctx.reply(texts.amountError(amount.reason));
+        return;
+      }
+      questions.delete(chatId);
+      const startDate = session.today(chatId);
+      if (!plans.saveDraft(chatId, startDate, amount.value)) {
+        await ctx.reply(texts.planLocked);
+        return;
+      }
+      posStore.ensureBuffer(session.currentPlan(chatId)!.id);
+      await ctx.reply(texts.balanceSaved(amount.value, startDate, activeDays(startDate)));
       return;
     }
 
-    awaitingBalance.delete(chatId);
-    const timezone = users.findUser(chatId)?.timezone ?? DEFAULT_TIMEZONE;
-    const startDate = localDate(now(), timezone);
-    const saved = plans.saveDraft(chatId, startDate, amount.value);
-    await ctx.reply(
-      saved ? texts.balanceSaved(amount.value, startDate, activeDays(startDate)) : texts.planLocked,
-    );
+    const plan = session.currentPlan(chatId);
+    if (!plan) return;
+    if (plan.status === 'terkunci') {
+      await ctx.reply(texts.recordingNotReady);
+      return;
+    }
+    posStore.ensureBuffer(plan.id);
+    if (question) {
+      await answerEdit(ctx, session, plan, question, text);
+      return;
+    }
+    await addFromLine(ctx, session, plan, text);
   });
 
   return bot;
